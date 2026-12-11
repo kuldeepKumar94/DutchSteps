@@ -1,0 +1,96 @@
+/* Dutch Steps neutral-bright palette: clean surfaces, charcoal text, green actions. */
+:root{
+  --ink:#3c3c3c;
+  --muted:#777777;
+  --line:#e5e5e5;
+  --paper:#ffffff;
+  --white:#ffffff;
+  --green:#58cc02;
+  --green-dark:#3c3c3c;
+  --mint:#f0fae8;
+  --lime:#58cc02;
+  --peach:#f5f5f5;
+  --lilac:#f5f5f5;
+  --shadow:0 8px 24px rgba(60,60,60,.06);
+}
+body{background:#fff;color:#3c3c3c}
+.sidebar,.topbar,.panel,.stat-card{background:#fff}
+.sidebar{border-color:#ededed}
+.brand-mark{background:#3c3c3c;color:#58cc02}
+.brand strong,.panel h2,.stat-value,.topic-title,.question label{color:#3c3c3c}
+.nav-item{color:#737373}
+.nav-item.active{background:#eff9e8;color:#3d8f00}
+.nav-item:hover{background:#f5f5f5;color:#3c3c3c}
+.status-dot{background:#58cc02;box-shadow:0 0 0 4px #eff9e8}
+.level-pill{background:#f5f5f5;border-color:#e5e5e5;color:#555}
+.level-pill span{color:#58cc02}
+.welcome-illustration span:first-child{color:#3d8f00}
+.welcome-illustration span:nth-child(2),.welcome-illustration i{color:#58cc02}
+.next-card{background:#f5f5f5;color:#3c3c3c;box-shadow:none}
+.next-card h2{color:#3c3c3c}
+.next-card p{color:#707070}
+.card-kicker{color:#3d8f00}
+.button-light{background:#58cc02;color:#26341e}
+.next-card-art{background:#f1fae9}
+.next-card-art:after{background-image:radial-gradient(rgba(61,143,0,.15) .7px,transparent .7px)}
+.sun{background:#58cc02;box-shadow:0 0 0 14px rgba(88,204,2,.1)}
+.hill-back{background:#d9f2c5}
+.hill-front{background:#c6e9a6}
+.next-card-art span{color:#3c3c3c;opacity:.7}
+.stat-card{border-color:#e8e8e8;box-shadow:none}
+.stat-icon.mint,.stat-icon.peach,.stat-icon.lilac{background:#f0fae8;color:#3d8f00}
+.progress-track{background:#ededed}
+.progress-track span{background:#58cc02}
+.week-ring{border-color:#ededed;background:#fff}
+.week-ring::before{background:conic-gradient(from -90deg,#58cc02 var(--week-progress,0%),#ededed 0)}
+.rhythm-foot{color:#777}
+.rhythm-foot .status-dot{background:#58cc02}
+.link-button,.inline-link,.resource-link .out-arrow,.text-button{color:#3d8f00}
+.resource-symbol,.resource-symbol.book{background:#f0fae8;color:#3d8f00}
+.resource-link{border-color:#eeeeee;color:#3c3c3c}
+.resource-link:hover{background:#fafafa}
+.tip-banner{background:#f7f7f7;border-color:#eeeeee}
+.tip-icon{background:#eaf7dd;color:#3d8f00}
+.tip-banner p{color:#656565}
+.tip-banner strong{color:#3c3c3c}
+.roadmap-card.current{border-color:#b8e59d;box-shadow:0 5px 18px rgba(88,204,2,.08)}
+.phase-number,.roadmap-card:nth-child(2) .phase-number,.roadmap-card:nth-child(3) .phase-number{background:#f2f2f2;color:#3d8f00}
+.phase-tag{background:#f0fae8;color:#3d8f00}
+.phase-body,.phase-list{color:#6f6f6f}
+.phase-exit{border-color:#eeeeee;color:#666}
+.phase-exit strong,.phase-action{color:#3d8f00}
+.brulingua-panel{background:#fafafa}
+.brulingua-badge{background:#f0fae8;color:#3d8f00}
+.filter-button{color:#737373}
+.filter-button.active{border-color:#b8e59d;background:#f0fae8;color:#3d8f00}
+.topic-card{border-color:#e8e8e8}
+.topic-card:hover{border-color:#b8e59d}
+.topic-num,.topic-card[data-group="range"] .topic-num,.topic-card[data-group="nuance"] .topic-num{background:#f3f3f3;color:#555}
+.topic-select{background:#fff;border-color:#e5e5e5;color:#555}
+.question-number{background:#f0fae8;color:#3d8f00}
+.question select,.question input,.writing-panel textarea,.form-field input,.form-field select,.form-field textarea,.context-panel input,.context-panel select,.target-panel select{border-color:#e2e2e2;color:#3c3c3c}
+.question select.correct,.question input.correct{border-color:#58cc02;background:#f5ffef}
+.question select.incorrect,.question input.incorrect{border-color:#e5ae82;background:#fff8f2}
+.button-primary{background:#58cc02;color:#26341e}
+.button-primary:hover{filter:brightness(.97)}
+.button-outline{border-color:#e2e2e2;color:#3c3c3c;background:#fff}
+.button-outline:hover{border-color:#b8e59d;background:#f8fff3}
+.button-quiet{background:#f5f5f5;color:#555}
+.rating-row label,.field-label,.form-field{color:#5f5f5f}
+.rating-row select{border-color:#e5e5e5;color:#555}
+.result-card{background:#f2faec;border-color:#d5edc3}
+.result-card p,.result-review span{color:#626262}
+.result-review span{color:#555}
+.session-sparkle{color:#58cc02}
+.session-date-chip,.target-display{background:#f0fae8;color:#3d8f00}
+.target-display span:first-child{color:#3d8f00}
+.brulingua-tracker{background:#fafafa;border-color:#eeeeee}
+.tracker-heading{color:#666}
+.tracker-heading a,.brulingua-metrics strong{color:#3d8f00}
+.brulingua-metrics small{color:#777}
+.ai-mark{background:#f0fae8;color:#3d8f00}
+.coach-preview summary{color:#3d8f00}
+.coach-preview pre{background:#f7f7f7;color:#555}
+.share-draft-wrap textarea{border-color:#e5e5e5;color:#555;background:#fafafa}
+.save-hint,.tiny-note,.stat-foot,.stat-label,.topic-page,.subtle{color:#7c7c7c}
+.toast{background:#3c3c3c}

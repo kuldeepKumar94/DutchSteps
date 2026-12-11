@@ -1,6 +1,6 @@
 # Dutch Steps
 
-A small, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. It has no build step and no account or server requirement.
+A small, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. A separate `theme.css` layer holds the neutral-bright palette. It has no build step and no account or server requirement.
 
 The app includes a manual Brulingua practice journal with total and weekly minutes plus current and best day streaks, an interactive grammar map and baseline check, contextual AI coach prompt generation, and a LinkedIn post draft helper.
 

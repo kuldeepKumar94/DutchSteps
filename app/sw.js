@@ -1,5 +1,5 @@
-const CACHE = 'dutch-steps-v1';
-const SHELL = ['./', './index.html', './styles.css', './app.js', './app.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './social-preview.png'];
+const CACHE = 'dutch-steps-v2';
+const SHELL = ['./', './index.html', './styles.css', './theme.css', './app.js', './app.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './social-preview.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
   self.skipWaiting();

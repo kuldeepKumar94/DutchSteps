@@ -25,7 +25,7 @@ AI is part of the learning loop: practice history and weak points shape the next
 | Layer | Implementation |
 |---|---|
 | UI | Semantic HTML in `app/index.html` |
-| Styling | Mobile-first CSS in `app/styles.css`; system fonts and reduced-motion support |
+| Styling | Mobile-first CSS in `app/styles.css`, with a separate `app/theme.css` palette layer; system fonts and reduced-motion support |
 | Application logic | Vanilla JavaScript in `app/app.js`; no framework, package install, or build step |
 | Local persistence | Versioned browser `localStorage` object; no network write for progress data |
 | Backup | JSON Blob download and validated JSON import |
