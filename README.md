@@ -16,19 +16,19 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 
 ## Functional overview
 
-- **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and Brulingua-specific streak and time.
+- **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and separate Duolingo and Brulingua streaks and minutes.
 - **Roadmap:** organizes learning into a starting diagnostic, B1 foundations, B1-to-B2 range, and continued fluency practice.
 - **Grammar map:** tracks all 21 booklet topics as not started, practising, review again, or secure; topics can be filtered by suggested study group.
 - **Baseline check:** provides ten grammar prompts, a short writing task, and self-ratings for reading, listening, speaking, writing, grammar, and conversational repair.
-- **Session journal:** records date, minutes, activity, notes, recurring errors, and next focus. Sessions marked “Brulingua lesson” feed the Brulingua streak and minute totals.
-- **Context-aware AI coach:** generates either a short interactive drill prompt or a writing-feedback prompt from the learner’s level, self-ratings, topic statuses, baseline results, recent sessions, and Brulingua habit. The learner copies the prompt into this ChatGPT project, which supplies the model response.
+- **Session journal:** records date, minutes, activity, notes, recurring errors, and next focus. Duolingo and Brulingua lessons feed their own daily streak and minute totals.
+- **Context-aware AI coach:** generates either a short interactive drill prompt or a writing-feedback prompt from the learner’s level, self-ratings, topic statuses, baseline results, recent sessions, and both platform habits. The learner copies the prompt into an AI assistant to continue practice.
 - **LinkedIn project sharing:** prepares a portfolio post, includes the deployed app URL when available, copies the draft, and opens LinkedIn for the learner to review and publish it. An Open Graph description and social preview image are included.
 - **Data portability:** exports and imports the complete learning state as JSON.
 - **Mobile PWA:** responsive layout, install metadata, and a service worker that caches the app shell for offline use after the first online visit.
 
 ## AI-native workflow
 
-AI is part of the learning loop: practice history and weak points shape the next tutor prompt, and feedback can be turned into the following study task. This implementation does **not** call an LLM API from the app. It does not contain API credentials, send learner data to an app server, or provide automatic cross-device sync. The learner explicitly copies the generated context into ChatGPT. An API-backed coach would require a secure serverless function, managed API key, and a separate privacy design.
+AI is part of the learning loop: practice history and weak points shape the next tutor prompt, and feedback can be turned into the following study task. This implementation does **not** call an LLM API from the app. It does not contain API credentials, send learner data to an app server, or provide automatic cross-device sync. The learner chooses an AI assistant and copies in the generated context. An API-backed coach would require a secure serverless function, managed API key, and a separate privacy design.
 
 ## Technical overview
 
@@ -45,10 +45,10 @@ AI is part of the learning loop: practice history and weak points shape the next
 
 ## Data and streak rules
 
-- A session contributes to the Brulingua metrics only when its focus is **Brulingua lesson**.
-- The current streak counts consecutive calendar days with at least one logged Brulingua lesson. It remains active through the next day until that day ends; a missed full day resets it.
-- Best streak is calculated from all saved Brulingua lesson dates. Multiple sessions on one date count as one streak day.
-- All time values are manually logged by the learner; the app does not connect to or import activity from Brulingua.
+- Duolingo and Brulingua minutes and streaks are calculated separately from sessions tagged **Duolingo lesson** or **Brulingua lesson**.
+- Each current streak counts consecutive calendar days with a lesson logged for that platform. It remains active through the next day until that day ends; a missed full day resets it.
+- Best streak is calculated from all saved dates for each platform. Multiple sessions on one date count as one streak day for that platform.
+- All time values are manually logged by the learner; the app does not connect to or import activity from either service.
 - Data belongs to a browser origin. The local copy, a deployed URL, and another device have separate storage. Use backup export/import to move data.
 
 ## Run locally
@@ -70,11 +70,12 @@ The app is static: publish the contents of `app/` as the site root. Set no build
 
 > I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.
 >
-> It brings together a 21-topic grammar map, baseline diagnostic, Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.
+> It brings together a 21-topic grammar map, baseline diagnostic, Duolingo and Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.
 >
 > The app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for use in ChatGPT rather than sending private progress to an app server.
 >
 > Try it: **add your deployed app link**
 
 Review the draft and add your own perspective before publishing.
+
 

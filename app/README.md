@@ -2,7 +2,7 @@
 
 A small, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. A separate `theme.css` layer holds the neutral-bright palette. It has no build step and no account or server requirement.
 
-The app includes a manual Brulingua practice journal with total and weekly minutes plus current and best day streaks, an interactive grammar map and baseline check, contextual AI coach prompt generation, and a LinkedIn post draft helper.
+The app includes separate daily session logs, minutes, and current and best streaks for Duolingo and Brulingua, an interactive grammar map and baseline check, contextual AI coach prompt generation, and a LinkedIn post draft helper.
 
 ## Use it locally
 
@@ -27,10 +27,11 @@ The contents of this `app` folder are the site. No build command is needed.
 
 Progress is saved to `localStorage` in the browser on the device where you use the app. It is not sent to a server and does not automatically sync between devices. Use the app's JSON export/import for a backup or move. A cloud account would be a separate future feature.
 
-The AI coach creates a prompt from locally stored progress and copies it for you to paste into this ChatGPT project. This frontend does not call an AI API. The LinkedIn helper copies a draft and opens LinkedIn; you review and publish the post yourself.
+The AI coach creates a prompt from locally stored progress and copies it for you to use with an AI assistant. This frontend does not call an AI API. The LinkedIn helper copies a draft and opens LinkedIn; you review and publish the post yourself.
 
 The app uses system fonts and makes no third-party requests. The service worker caches the app shell after the first visit over HTTPS or localhost.
 
 ## Current limitation
 
 There is no login or cloud database. Entries stay on the device/browser and site origin where they were created. Opening the local copy and the deployed URL creates separate browser storage; use JSON export/import to move a backup. A later cross-device version could add Supabase Auth + Postgres, but that means handling account credentials and private learning data, so it is intentionally outside this first version.
+

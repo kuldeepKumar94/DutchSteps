@@ -15,6 +15,9 @@
 .brulingua-tracker{margin:14px 0 8px;padding:12px;background:#f7faf5;border:1px solid #eaf0e8;border-radius:11px}
 .tracker-heading{display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:800;letter-spacing:.09em;color:#73817a}
 .tracker-heading a{color:#347458;letter-spacing:0;font-size:9px}
+.platform-tracker+.platform-tracker{margin-top:9px;padding-top:9px;border-top:1px solid #e3ebdf}
+.platform-heading{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#53665a}
+.platform-heading a{font-size:9px;color:#347458}
 .brulingua-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:11px}
 .brulingua-metrics>div{min-width:0}
 .brulingua-metrics strong,.brulingua-metrics small{display:block}
@@ -35,3 +38,4 @@
 .linkedin-card .button-outline{margin-top:8px}
 .share-draft-wrap textarea{width:100%;margin-top:12px;border:1px solid #e0e7e0;border-radius:9px;padding:10px;font:10px/1.5 var(--font);color:#53665a;resize:vertical;background:#fafbf9}
 @media(max-width:760px){.home-extras{grid-template-columns:1fr;gap:10px}.ai-coach-card,.linkedin-card{padding:16px}.brulingua-metrics strong{font-size:17px}.brulingua-metrics small{font-size:7px}}
+

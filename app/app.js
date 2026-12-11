@@ -88,10 +88,9 @@
   function dateKey(date) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   }
-  function brulinguaSessions() { return state.sessions.filter(item => item.focus === 'Brulingua lesson'); }
-  function brulinguaSummary() {
-    const sessions = brulinguaSessions();
-    const dates = [...new Set(sessions.map(item => item.date).filter(Boolean))].sort();
+  function platformSummary(platform) {
+    const sessions = state.sessions.filter(item => item.focus === `${platform} lesson`);
+    const dates = [...new Set(sessions.map(item => item.date).filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date || '')))].sort();
     const today = new Date();
     const todayKey = dateKey(today);
     const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
@@ -145,11 +144,14 @@
     document.getElementById('week-percent').textContent = `${percent}%`;
     document.querySelector('.week-ring').style.setProperty('--week-progress', `${percent}%`);
     document.getElementById('rhythm-message').textContent = count >= target ? 'Lovely work. Keep the rhythm gentle next week.' : count ? 'Nice momentum. One more focused session adds up.' : 'Start with one short session this week.';
-    const brulingua = brulinguaSummary();
-    document.getElementById('brulingua-streak').textContent = brulingua.current;
-    document.getElementById('brulingua-minutes').textContent = brulingua.minutes;
-    document.getElementById('brulingua-week').textContent = brulingua.weekMinutes;
-    document.getElementById('brulingua-best').textContent = brulingua.best;
+    ['Duolingo', 'Brulingua'].forEach(platform => {
+      const summary = platformSummary(platform);
+      const key = platform.toLowerCase();
+      document.getElementById(`${key}-streak`).textContent = summary.current;
+      document.getElementById(`${key}-minutes`).textContent = summary.minutes;
+      document.getElementById(`${key}-week`).textContent = summary.weekMinutes;
+      document.getElementById(`${key}-best`).textContent = summary.best;
+    });
   }
   function renderRoadmap() {
     document.getElementById('roadmap-list').innerHTML = roadmap.map((phase, i) => `<article class="panel roadmap-card ${phase.current ? 'current' : ''}">
@@ -194,7 +196,7 @@
     const target = document.getElementById('baseline-result');
     if (!state.baseline?.submitted) { target.innerHTML = ''; return; }
     const score = (state.baseline.correct || []).filter(Boolean).length;
-    target.innerHTML = `<div class="result-card"><strong>Check complete: ${score} / ${questions.length} prompts</strong><p>This is a snapshot of a few grammar points, not a level score. Use the missed items and your writing sample to choose what to practise next.</p><div class="result-review">${questions.map((q, i) => `<span>${state.baseline.correct[i] ? '✓' : '↻'} ${escapeHtml(q.topic)}${state.baseline.correct[i] ? '' : ` — ${escapeHtml(q.answer)}`}</span>`).join('')}</div><p>For feedback on your writing and priorities, paste your sample into our chat.</p></div>`;
+    target.innerHTML = `<div class="result-card"><strong>Check complete: ${score} / ${questions.length} prompts</strong><p>This is a snapshot of a few grammar points, not a level score. Use the missed items and your writing sample to choose what to practise next.</p><div class="result-review">${questions.map((q, i) => `<span>${state.baseline.correct[i] ? '✓' : '↻'} ${escapeHtml(q.topic)}${state.baseline.correct[i] ? '' : ` — ${escapeHtml(q.answer)}`}</span>`).join('')}</div><p>For feedback on your writing and priorities, use the AI coach prompt in this app.</p></div>`;
   }
   function renderProgress() {
     document.getElementById('weekly-target').value = String(state.weeklyTarget || 4);
@@ -242,9 +244,10 @@
     const reviewTopics = topics.map(([title], i) => ({ title, status: state.chapterStatus[i] || 'new' })).filter(item => item.status !== 'secure').slice(0, 8);
     const missed = state.baseline?.submitted ? questions.filter((_, i) => !state.baseline.correct?.[i]).map(item => item.topic) : [];
     const recent = [...state.sessions].slice(-5).reverse().map(item => `${item.date}: ${item.focus}, ${item.minutes} min${item.note ? ` - ${item.note}` : ''}${item.error ? `; recurring error: ${item.error}` : ''}`).join('\n') || 'No sessions logged yet.';
-    const brulingua = brulinguaSummary();
+    const duolingo = platformSummary('Duolingo');
+    const brulingua = platformSummary('Brulingua');
     const ratings = skills.map(([id, label]) => state.skillRatings[id] ? `${label}: ${state.skillRatings[id]}/5` : null).filter(Boolean).join('; ') || 'No self-ratings recorded yet.';
-    return `Learner goal: progress through an A2-to-B2 path toward confident fluency in Belgian Dutch. Use the baseline and self-ratings below to calibrate; do not assume a precise current CEFR level.\nSelf-ratings: ${ratings}\nBrulingua practice (manually logged): ${brulingua.current}-day current streak, ${brulingua.minutes} total minutes, ${brulingua.weekMinutes} minutes this week.\nTopics to revisit: ${reviewTopics.map(item => `${item.title} (${item.status})`).join(', ') || 'none marked'}\nBaseline topics missed: ${[...new Set(missed)].join(', ') || 'baseline not completed or no missed items'}\nRecent sessions:\n${recent}`;
+    return `Learner goal: progress through an A2-to-B2 path toward confident fluency in Belgian Dutch. Use the baseline and self-ratings below to calibrate; do not assume a precise current CEFR level.\nSelf-ratings: ${ratings}\nDaily practice (manually logged): Duolingo ${duolingo.current}-day current streak, ${duolingo.minutes} total minutes; Brulingua ${brulingua.current}-day current streak, ${brulingua.minutes} total minutes.\nTopics to revisit: ${reviewTopics.map(item => `${item.title} (${item.status})`).join(', ') || 'none marked'}\nBaseline topics missed: ${[...new Set(missed)].join(', ') || 'baseline not completed or no missed items'}\nRecent sessions:\n${recent}`;
   }
   function makeCoachPrompt(kind) {
     const context = coachContext();
@@ -280,7 +283,7 @@
   function linkedinDraft() {
     const hosted = /^https?:$/.test(location.protocol) && !['localhost', '127.0.0.1'].includes(location.hostname);
     const url = hosted ? `${location.origin}${location.pathname}` : '[Add the deployed app URL here]';
-    return `I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.\n\nIt brings together a 21-topic grammar map, baseline diagnostic, Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.\n\nThe app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for use in ChatGPT rather than sending private progress to an app server.\n\nTry it: ${url}\n\n#LanguageLearning #AI #Dutch`;
+    return `I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.\n\nIt brings together a 21-topic grammar map, baseline diagnostic, Duolingo and Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.\n\nThe app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for an AI assistant rather than sending private progress to an app server.\n\nTry it: ${url}\n\n#LanguageLearning #AI #Dutch`;
   }
   async function prepareLinkedInPost() {
     const draft = linkedinDraft();
@@ -364,3 +367,4 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
 })();
+
