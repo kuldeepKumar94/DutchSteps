@@ -4,6 +4,16 @@
 
 Dutch Steps turns a grammar reference, structured practice, and learner reflection into one continuous progress loop. It supports an A2-to-B2 learning path using the 21-topic Nedaca grammar booklet as a checklist, with Brulingua as a complementary source for lessons and conversation practice.
 
+## Screenshots
+
+### Learning dashboard
+
+![Dutch Steps learning dashboard](screenshots/overview.jpg)
+
+### Grammar map
+
+![Dutch Steps grammar map](screenshots/grammar-map.jpg)
+
 ## Functional overview
 
 - **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and Brulingua-specific streak and time.
