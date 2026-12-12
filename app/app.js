@@ -283,7 +283,7 @@
   function linkedinDraft() {
     const hosted = /^https?:$/.test(location.protocol) && !['localhost', '127.0.0.1'].includes(location.hostname);
     const url = hosted ? `${location.origin}${location.pathname}` : '[Add the deployed app URL here]';
-    return `I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.\n\nIt brings together a 21-topic grammar map, baseline diagnostic, Duolingo and Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.\n\nThe app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for an AI assistant rather than sending private progress to an app server.\n\nTry it: ${url}\n\n#LanguageLearning #AI #Dutch`;
+    return `I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.\n\nIt brings together a 21-topic grammar map, free resource links for NedBox, NT2 TaalMenu, Oefenen.nl, and NOS easy-language news, Duolingo and Brulingua streak and study-time tracking, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s goals, practice history, and recurring errors.\n\nThe app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for an AI assistant rather than sending private progress to an app server.\n\nTry it: ${url}\n\n#LanguageLearning #AI #Dutch`;
   }
   async function prepareLinkedInPost() {
     const draft = linkedinDraft();

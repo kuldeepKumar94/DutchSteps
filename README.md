@@ -17,6 +17,7 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 ## Functional overview
 
 - **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and separate Duolingo and Brulingua streaks and minutes.
+- **Free resource hub:** links to NedBox, NT2 TaalMenu, Oefenen.nl, and NOS Journaal in Makkelijke Taal for extra Belgian Dutch, structured NT2, everyday language, and listening practice.
 - **Roadmap:** organizes learning into a starting diagnostic, B1 foundations, B1-to-B2 range, and continued fluency practice.
 - **Grammar map:** tracks all 21 booklet topics as not started, practising, review again, or secure; topics can be filtered by suggested study group.
 - **Baseline check:** provides ten grammar prompts, a short writing task, and self-ratings for reading, listening, speaking, writing, grammar, and conversational repair.
@@ -25,6 +26,17 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 - **LinkedIn project sharing:** prepares a portfolio post, includes the deployed app URL when available, copies the draft, and opens LinkedIn for the learner to review and publish it. An Open Graph description and social preview image are included.
 - **Data portability:** exports and imports the complete learning state as JSON.
 - **Mobile PWA:** responsive layout, install metadata, and a service worker that caches the app shell for offline use after the first online visit.
+
+## Free learning resources
+
+These links open the providers in a new tab. Dutch Steps does not sign in to them or automatically import activity; record a session manually in Progress log if you want it in your weekly practice history.
+
+| Resource | Best for | Cost and access |
+|---|---|---|
+| [NedBox](https://www.nedbox.be/) | Belgian Dutch vocabulary, grammar, and skill practice using videos, articles, and exercises | Free; an account is optional |
+| [NT2 TaalMenu](https://nt2taalmenu.nl/) | Structured NT2 exercises from beginner levels through B1 and B2, including exam preparation | Free online practice |
+| [Oefenen.nl](https://oefenen.nl/) | Everyday language and practical life topics in self-paced activities | Free account required |
+| [NOS Journaal in Makkelijke Taal](https://nos.nl/programmas) | Listening practice with calmer Dutch news, fewer topics, and more explanation | Public news; NPO playback availability may vary by region |
 
 ## AI-native workflow
 
@@ -70,7 +82,7 @@ The app is static: publish the contents of `app/` as the site root. Set no build
 
 > I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.
 >
-> It brings together a 21-topic grammar map, baseline diagnostic, Duolingo and Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.
+> It brings together a 21-topic grammar map, baseline diagnostic, free Dutch resource hub, Duolingo and Brulingua streak and study-time tracking, progress journal, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s current goals, practice history, and recurring errors.
 >
 > The app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for use in ChatGPT rather than sending private progress to an app server.
 >
