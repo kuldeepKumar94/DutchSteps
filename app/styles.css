@@ -23,6 +23,16 @@
 .daily-skill-card>a,.skill-hint{margin-top:auto;margin-bottom:7px;color:#3d8f00;font-size:8px;font-weight:700;line-height:1.4}
 .skill-hint{color:#79837b;font-weight:500}
 .daily-skill-card .button{padding:6px 7px;font-size:9px;width:100%}
+.spaced-recall-panel{margin:0 0 16px;padding:0 14px;border:1px solid #e2e8de;border-radius:11px;background:#fafcf8}
+.spaced-recall-panel summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;cursor:pointer;list-style:none}
+.spaced-recall-panel summary::-webkit-details-marker{display:none}
+.spaced-recall-panel summary>span:first-child{display:grid;gap:3px}
+.spaced-recall-panel summary>span:first-child strong{font-size:10px;color:#43533f}
+.spaced-recall-panel summary>span:first-child small{font-size:9px;color:#7a857a}
+.recall-summary-count{display:flex;align-items:center;gap:8px}
+.recall-summary-count strong{padding:5px 8px;border-radius:99px;background:#eef5e8;color:#4e783b;font-size:8px;white-space:nowrap}
+.recall-summary-count small{font-size:8px;color:#818a80;white-space:nowrap}
+.spaced-recall-panel>#recall-card-host{padding:0 0 12px}
 .week-ring{border:0;background:#fff}
 .week-ring::before{inset:0;border:0;border-radius:50%;transform:none;background:conic-gradient(from -90deg,#8caf53 var(--week-progress,0%),#e9f1e7 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
 .answer-feedback{font-size:10px;margin-top:5px;font-weight:600}
@@ -129,7 +139,7 @@
 .free-resource-card strong{font:750 14px/1.25 var(--display);letter-spacing:-.025em;color:#29483a}
 .free-resource-card>span:not(.resource-type):not(.resource-open){font-size:9px;line-height:1.5;color:#78857e}
 .free-resource-card .resource-open{margin-top:auto;font-size:9px;font-weight:700;color:#347458}
-@media(max-width:760px){.home-extras{grid-template-columns:1fr;gap:10px}.ai-coach-card,.linkedin-card{padding:16px}.brulingua-metrics strong{font-size:17px}.brulingua-metrics small{font-size:7px}.habit-actions{align-items:flex-start;flex-direction:column}.quick-log-button{width:100%}.daily-reading{padding:15px}.daily-reading h2{font-size:17px}.reading-links,.reading-routine{grid-template-columns:1fr;gap:7px}.reading-link{padding:10px}.daily-reading-head .subtle{font-size:10px}.skill-log-row{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-loop{padding:15px}.learning-loop-header h2{font-size:17px}.learning-loop-header .subtle{font-size:10px}.loop-steps{grid-template-columns:1fr}.loop-step{padding:10px}.loop-step-action,.recall-card,.recall-empty{margin-left:0}.loop-status{font-size:7px;padding:4px 6px}.daily-skill-focus{padding:13px}.daily-skill-header h2{font-size:16px}.daily-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.daily-skill-card{padding:9px}.daily-skill-card p{font-size:8px;min-height:44px}}
+@media(max-width:760px){.home-extras{grid-template-columns:1fr;gap:10px}.ai-coach-card,.linkedin-card{padding:16px}.brulingua-metrics strong{font-size:17px}.brulingua-metrics small{font-size:7px}.habit-actions{align-items:flex-start;flex-direction:column}.quick-log-button{width:100%}.daily-reading{padding:15px}.daily-reading h2{font-size:17px}.reading-links,.reading-routine{grid-template-columns:1fr;gap:7px}.reading-link{padding:10px}.daily-reading-head .subtle{font-size:10px}.skill-log-row{grid-template-columns:repeat(2,minmax(0,1fr))}.loop-step-action,.recall-card,.recall-empty{margin-left:0}.loop-status{font-size:7px;padding:4px 6px}.daily-skill-focus{padding:13px}.daily-skill-header h2{font-size:16px}.daily-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.daily-skill-card{padding:9px}.daily-skill-card p{font-size:8px;min-height:44px}}
 @media(max-width:1050px){.free-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.free-resources{margin-top:15px}.section-heading{align-items:flex-start;flex-direction:column;gap:4px}.section-heading h2{font-size:17px}.free-resource-grid{grid-template-columns:1fr;gap:7px}.free-resource-card{min-height:0;padding:13px}.free-resource-card>span:not(.resource-type):not(.resource-open){font-size:10px}}
 

@@ -18,12 +18,11 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 
 - **Daily four-skill panel:** puts reading, listening, speaking, and writing practice at the top of the home screen, with a short task and one-tap log for each. The starter plan is 8 minutes per skill; adjust the time to fit your day.
 - **Free resource hub:** links to NedBox, NT2 TaalMenu, Oefenen.nl, NOS Journaal in Makkelijke Taal, and BRUZZ live reading/listening pages for extra Belgian Dutch, structured NT2, everyday language, and four-skill practice.
-- **Research-informed learning loop:** supports spaced retrieval, meaningful input, spoken/written output, and feedback. A longer 35-minute guided loop and due-card queue remain available below the four-skill panel.
 - **Daily article routine:** opens BRUZZ simple Dutch articles and listening, with prompts to retell and write about what you read. BRUZZ hosts and controls the article content; English summaries or matching translations vary by story.
 - **Roadmap:** organizes learning into a starting diagnostic, B1 foundations, B1-to-B2 range, and continued fluency practice.
 - **Grammar map:** tracks all 21 booklet topics as not started, practising, review again, or secure; topics can be filtered by suggested study group.
 - **Baseline check:** provides ten grammar prompts, a short writing task, and self-ratings for reading, listening, speaking, writing, grammar, and conversational repair.
-- **Spaced-retrieval deck:** save a Dutch prompt and answer; retrieve before revealing, then rate recall. Successful cards return after 1, 3, 7, and 14 days; missed cards return the next day.
+- **Spaced-retrieval deck:** save a Dutch prompt and answer in Progress log; the home screen keeps due recall optional and expandable. Successful cards return after 1, 3, 7, and 14 days; missed cards return the next day.
 - **Session journal:** records date, minutes, activity, notes, recurring errors, and next focus. Duolingo and Brulingua lessons feed their own daily streak and minute totals. Dashboard check-in buttons make those sessions quick to record and show the active week at a glance. Daily BRUZZ reading can also be logged with one tap.
 - **Context-aware AI coach:** generates either a short interactive drill prompt or a writing-feedback prompt from the learner’s level, self-ratings, topic statuses, baseline results, recent sessions, and both platform habits. The learner copies the prompt into an AI assistant to continue practice.
 - **LinkedIn project sharing:** prepares a portfolio post, includes the deployed app URL when available, copies the draft, and opens LinkedIn for the learner to review and publish it. An Open Graph description and social preview image are included.
