@@ -16,12 +16,13 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 
 ## Functional overview
 
-- **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and separate Duolingo and Brulingua streaks, weekly calendars, quick check-ins, and minutes.
+- **Learning dashboard:** leads with a 35-minute study loop: retrieve due material, meet Dutch in context, produce spoken/written Dutch, and get feedback. It also shows total sessions and study time, grammar status, weekly rhythm, and separate Duolingo and Brulingua streaks and check-ins.
 - **Free resource hub:** links to NedBox, NT2 TaalMenu, Oefenen.nl, NOS Journaal in Makkelijke Taal, and BRUZZ live reading/listening pages for extra Belgian Dutch, structured NT2, everyday language, and four-skill practice.
 - **Daily article routine:** opens the latest BRUZZ Eenvoudig Nederlands articles, English context, and BRUZZ listening; includes short speaking, writing, and vocabulary prompts plus one-tap logging for reading, listening, speaking, and writing. BRUZZ hosts and controls the article content; English summaries or matching translations vary by story.
 - **Roadmap:** organizes learning into a starting diagnostic, B1 foundations, B1-to-B2 range, and continued fluency practice.
 - **Grammar map:** tracks all 21 booklet topics as not started, practising, review again, or secure; topics can be filtered by suggested study group.
 - **Baseline check:** provides ten grammar prompts, a short writing task, and self-ratings for reading, listening, speaking, writing, grammar, and conversational repair.
+- **Spaced-retrieval deck:** save a Dutch prompt and answer; retrieve before revealing, then rate recall. Successful cards return after 1, 3, 7, and 14 days; missed cards return the next day.
 - **Session journal:** records date, minutes, activity, notes, recurring errors, and next focus. Duolingo and Brulingua lessons feed their own daily streak and minute totals. Dashboard check-in buttons make those sessions quick to record and show the active week at a glance. Daily BRUZZ reading can also be logged with one tap.
 - **Context-aware AI coach:** generates either a short interactive drill prompt or a writing-feedback prompt from the learner’s level, self-ratings, topic statuses, baseline results, recent sessions, and both platform habits. The learner copies the prompt into an AI assistant to continue practice.
 - **LinkedIn project sharing:** prepares a portfolio post, includes the deployed app URL when available, copies the draft, and opens LinkedIn for the learner to review and publish it. An Open Graph description and social preview image are included.
@@ -63,9 +64,18 @@ There is no universal timeline for language learning. Cambridge University Press
 - 20 minutes: retell the story aloud, write five sentences, and review three useful phrases. Seek correction from a teacher, language partner, or AI coach.
 
 Aim for five or six focused days each week and one lighter review/rest day. Rotate the main emphasis across reading, listening, speaking, and writing so all four skills receive active practice. Keep the minutes honest: app streaks are a useful habit signal, not proof of CEFR progress. Revisit a baseline or get feedback every four weeks.
+## Learning design
+
+The app applies evidence-informed study behaviors rather than treating streaks or time logged as learning itself:
+
+- **Retrieve before rereading:** the home screen surfaces a due recall prompt and hides its answer until you try. Practice testing and distributed practice are among the higher-utility techniques identified in a broad review of learning strategies. [Dunlosky et al. (2013)](https://pubmed.ncbi.nlm.nih.gov/26173288/)
+- **Space review:** successful recall schedules a return after 1, 3, 7, then 14 days; a missed response returns tomorrow. Research reviews of adult L2 vocabulary find value in combining spaced practice with retrieval and learner-generated responses, while much of the underlying evidence comes from lab studies. [Nakata & Webb (2019)](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/review-of-laboratory-studies-of-adult-second-language-vocabulary-training/18F0A5D1FFC829CE05931B2EEE83124A)
+- **Use meaningful input to produce language:** the daily loop moves from reading/listening to retelling/writing and correction. This reflects the CEFR action-oriented view of learners using language in reception, production, interaction, and mediation activities. [Council of Europe CEFR overview](https://www.coe.int/en/web/portfolio/the-common-european-framework-of-reference-for-languages-learning-teaching-assessment-cefr-)
+
+These are design choices informed by research, not a claim that this particular app has been experimentally validated. The spaced schedule is a simple local heuristic, not an adaptive memory model.
 ## AI-native workflow
 
-AI is part of the learning loop: practice history and weak points shape the next tutor prompt, and feedback can be turned into the following study task. This implementation does **not** call an LLM API from the app. It does not contain API credentials, send learner data to an app server, or provide automatic cross-device sync. The learner chooses an AI assistant and copies in the generated context. An API-backed coach would require a secure serverless function, managed API key, and a separate privacy design.
+AI is part of the learning loop: practice history and weak points shape the next tutor prompt, and feedback can become a recall card for spaced review. This implementation does **not** call an LLM API from the app. It does not contain API credentials, send learner data to an app server, or provide automatic cross-device sync. The learner chooses an AI assistant and copies in the generated context. An API-backed coach would require a secure serverless function, managed API key, and a separate privacy design.
 
 ## Technical overview
 
@@ -74,7 +84,7 @@ AI is part of the learning loop: practice history and weak points shape the next
 | UI | Semantic HTML in `app/index.html` |
 | Styling | Mobile-first CSS in `app/styles.css`, with a separate `app/theme.css` palette layer; system fonts and reduced-motion support |
 | Application logic | Vanilla JavaScript in `app/app.js`; no framework, package install, or build step |
-| Local persistence | Versioned browser `localStorage` object; no network write for progress data |
+| Local persistence | Versioned browser `localStorage` object for sessions, cards, and review schedule; no network write for progress data |
 | Backup | JSON Blob download and validated JSON import |
 | Offline/PWA | `app.webmanifest`, PNG icons, and `sw.js` shell cache; service workers require HTTPS or localhost |
 | AI integration | Prompt builder derives context locally; model interaction happens in the user’s ChatGPT session |

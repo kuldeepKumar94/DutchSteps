@@ -36,7 +36,7 @@
 
   const blankState = () => ({
     version: 1, weeklyTarget: 4, goalContext: '', chapterStatus: {}, sessions: [],
-    baseline: null, skillRatings: {}
+    baseline: null, skillRatings: {}, reviewCards: []
   });
   let state = loadState();
   let activeFilter = 'all';
@@ -175,6 +175,7 @@
       document.getElementById(`${key}-best`).textContent = summary.best;
       renderQuickTracker(platform, summary);
     });
+    renderLearningLoop();
   }
   function quickLog(focus, minutes) {
     const platform = ['Duolingo', 'Brulingua'].includes(focus) ? focus : null;
@@ -191,6 +192,36 @@
     });
     saveState(); renderHome(); renderProgress();
     showToast(`${platform || focus} logged. Lekker bezig!`);
+  }
+  function dueReviewCards() {
+    const today = dateKey(new Date());
+    return (state.reviewCards || []).filter(card => (card.dueDate || today) <= today).sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+  }
+  function renderLearningLoop() {
+    const due = dueReviewCards();
+    const host = document.getElementById('recall-card-host');
+    const current = due[0];
+    document.getElementById('recall-due-count').textContent = `${due.length} due`;
+    document.getElementById('recall-deck-count').textContent = `${(state.reviewCards || []).length} saved`;
+    host.innerHTML = current ? `<div class="recall-card"><span class="recall-kicker">RECALL WITHOUT LOOKING</span><p class="recall-prompt">${escapeHtml(current.prompt)}</p><button class="button button-outline" data-reveal-review="${escapeHtml(current.id)}">Show answer</button><div class="recall-answer" id="recall-answer" hidden><p>${escapeHtml(current.answer)}</p><div class="recall-ratings"><button class="button button-quiet" data-rate-review="again" data-review-id="${escapeHtml(current.id)}">Not yet · review tomorrow</button><button class="button button-primary" data-rate-review="good" data-review-id="${escapeHtml(current.id)}">Remembered</button></div></div></div>` : `<div class="recall-empty"><strong>${(state.reviewCards || []).length ? 'You are clear for today.' : 'Build your first recall card.'}</strong><span>${(state.reviewCards || []).length ? 'Your next saved prompt will return when it is due.' : 'Save a Dutch phrase or grammar cue in Progress log, then retrieve it before checking the answer.'}</span><button class="button button-outline" data-go="progress">${(state.reviewCards || []).length ? 'View review deck' : 'Create a recall card'}</button></div>`;
+    const todayFocus = ['Reading', 'Listening', 'Speaking', 'Writing'];
+    todayFocus.forEach(focus => {
+      const done = state.sessions.some(item => item.date === dateKey(new Date()) && item.focus === focus);
+      document.querySelector(`[data-loop-status="${focus.toLowerCase()}"]`).textContent = done ? 'Logged ✓' : 'Next';
+      document.querySelector(`[data-loop-status="${focus.toLowerCase()}"]`).classList.toggle('done', done);
+    });
+  }
+  function rateReviewCard(id, rating) {
+    const card = (state.reviewCards || []).find(item => item.id === id);
+    if (!card) return;
+    const today = new Date();
+    if (rating === 'again') card.interval = 1;
+    else card.interval = card.interval >= 7 ? 14 : card.interval >= 3 ? 7 : card.interval >= 1 ? 3 : 1;
+    card.dueDate = dateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + card.interval));
+    card.reviews = (Number(card.reviews) || 0) + 1;
+    card.lastReviewed = dateKey(today);
+    saveState(); renderLearningLoop();
+    showToast(rating === 'again' ? 'Saved for another try tomorrow.' : `Nice retrieval. Next review in ${card.interval} day${card.interval === 1 ? '' : 's'}.`);
   }
   function renderRoadmap() {
     document.getElementById('roadmap-list').innerHTML = roadmap.map((phase, i) => `<article class="panel roadmap-card ${phase.current ? 'current' : ''}">
@@ -277,7 +308,7 @@
     };
     reader.readAsText(file);
   }
-  function renderAll() { renderRoadmap(); renderHome(); renderTopics(); renderBaseline(); renderProgress(); }
+  function renderAll() { renderRoadmap(); renderHome(); renderTopics(); renderBaseline(); renderProgress(); renderLearningLoop(); }
 
   function coachContext() {
     const reviewTopics = topics.map(([title], i) => ({ title, status: state.chapterStatus[i] || 'new' })).filter(item => item.status !== 'secure').slice(0, 8);
@@ -322,7 +353,7 @@
   function linkedinDraft() {
     const hosted = /^https?:$/.test(location.protocol) && !['localhost', '127.0.0.1'].includes(location.hostname);
     const url = hosted ? `${location.origin}${location.pathname}` : '[Add the deployed app URL here]';
-    return `I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.\n\nIt brings together a 21-topic grammar map, a daily BRUZZ reading and four-skill routine, free resource links for NedBox, NT2 TaalMenu, Oefenen.nl, and NOS easy-language news, Duolingo and Brulingua streak and study-time tracking, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s goals, practice history, and recurring errors.\n\nThe app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for an AI assistant rather than sending private progress to an app server.\n\nTry it: ${url}\n\n#LanguageLearning #AI #Dutch`;
+    return `I built Dutch Steps, a mobile-first Dutch learning companion that turns grammar resources and daily practice into a clear path from A2 toward B2.\n\nIt brings together a research-informed 35-minute learning loop, spaced-retrieval deck, 21-topic grammar map, daily BRUZZ reading and four-skill routine, free resource links, Duolingo and Brulingua habit tracking, and an offline-capable PWA. Its AI coaching flow builds personalized prompts from a learner’s goals, practice history, and recurring errors.\n\nThe app is built with vanilla JavaScript, HTML, and CSS. Learner data stays in browser storage; the AI coach prepares context for an AI assistant rather than sending private progress to an app server.\n\nTry it: ${url}\n\n#LanguageLearning #AI #Dutch`;
   }
   async function prepareLinkedInPost() {
     const draft = linkedinDraft();
@@ -346,6 +377,10 @@
       const duration = quickLogButton.dataset.defaultMinutes || document.getElementById('quick-log-minutes')?.value || 15;
       quickLog(quickLogButton.dataset.quickLog, duration); return;
     }
+    const revealReview = event.target.closest('[data-reveal-review]');
+    if (revealReview) { document.getElementById('recall-answer').hidden = false; revealReview.hidden = true; return; }
+    const rateReview = event.target.closest('[data-rate-review]');
+    if (rateReview) { rateReviewCard(rateReview.dataset.reviewId, rateReview.dataset.rateReview); return; }
     const filter = event.target.closest('[data-filter]');
     if (filter) { activeFilter = filter.dataset.filter; renderTopics(); return; }
     const remove = event.target.closest('[data-delete-session]');
@@ -403,6 +438,16 @@
     document.getElementById('session-error').value = '';
     document.getElementById('session-next').value = '';
     renderProgress(); renderHome(); showToast('Session logged. Lekker bezig!');
+  });
+  document.getElementById('review-card-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const prompt = document.getElementById('review-prompt').value.trim();
+    const answer = document.getElementById('review-answer').value.trim();
+    if (!prompt || !answer) return;
+    state.reviewCards = state.reviewCards || [];
+    state.reviewCards.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, prompt, answer, dueDate: dateKey(new Date()), interval: 0, reviews: 0 });
+    saveState(); event.target.reset(); renderLearningLoop();
+    showToast('Recall card saved. Try retrieving it tomorrow.');
   });
   document.getElementById('import-file').addEventListener('change', event => { importData(event.target.files[0]); event.target.value = ''; });
   document.getElementById('session-date').value = new Date().toLocaleDateString('en-CA');
