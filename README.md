@@ -50,6 +50,7 @@ There is no universal timeline for language learning. Cambridge University Press
 | Time available | Approximate study total | What to expect |
 |---|---:|---|
 | 1 month at 60 minutes/day | 30 hours | Build consistency, expose gaps, and improve a few targeted skills; a full B1-to-B2 jump is unlikely. |
+| 1 month at about 6–9 hours/day | 180–270 hours | Mathematically near the reference range, but an extreme schedule and not a realistic guarantee of B2. |
 | 3 months at 60 minutes/day | 90 hours | Meaningful progress is realistic; reaching full B2 across all skills may take longer. |
 | 3 months at 90 minutes/day | 135 hours | A strong, balanced study block with feedback and regular speaking; still below the 180–260-hour reference range. |
 | 3 months near 2–3 hours/day | 180–270 hours | Roughly matches the reference range; intensive and not a guaranteed outcome. |
