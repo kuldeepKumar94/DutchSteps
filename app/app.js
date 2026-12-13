@@ -205,11 +205,17 @@
     document.getElementById('recall-deck-count').textContent = `${(state.reviewCards || []).length} saved`;
     host.innerHTML = current ? `<div class="recall-card"><span class="recall-kicker">RECALL WITHOUT LOOKING</span><p class="recall-prompt">${escapeHtml(current.prompt)}</p><button class="button button-outline" data-reveal-review="${escapeHtml(current.id)}">Show answer</button><div class="recall-answer" id="recall-answer" hidden><p>${escapeHtml(current.answer)}</p><div class="recall-ratings"><button class="button button-quiet" data-rate-review="again" data-review-id="${escapeHtml(current.id)}">Not yet · review tomorrow</button><button class="button button-primary" data-rate-review="good" data-review-id="${escapeHtml(current.id)}">Remembered</button></div></div></div>` : `<div class="recall-empty"><strong>${(state.reviewCards || []).length ? 'You are clear for today.' : 'Build your first recall card.'}</strong><span>${(state.reviewCards || []).length ? 'Your next saved prompt will return when it is due.' : 'Save a Dutch phrase or grammar cue in Progress log, then retrieve it before checking the answer.'}</span><button class="button button-outline" data-go="progress">${(state.reviewCards || []).length ? 'View review deck' : 'Create a recall card'}</button></div>`;
     const todayFocus = ['Reading', 'Listening', 'Speaking', 'Writing'];
+    let doneCount = 0;
     todayFocus.forEach(focus => {
       const done = state.sessions.some(item => item.date === dateKey(new Date()) && item.focus === focus);
-      document.querySelector(`[data-loop-status="${focus.toLowerCase()}"]`).textContent = done ? 'Logged ✓' : 'Next';
-      document.querySelector(`[data-loop-status="${focus.toLowerCase()}"]`).classList.toggle('done', done);
+      if (done) doneCount += 1;
+      document.querySelectorAll(`[data-loop-status="${focus.toLowerCase()}"]`).forEach(status => {
+        status.textContent = done ? 'Done ✓' : 'Next';
+        status.classList.toggle('done', done);
+      });
     });
+    document.getElementById('daily-skills-count').textContent = `${doneCount} / 4 done`;
+    document.getElementById('daily-skills-progress').style.width = `${doneCount * 25}%`;
   }
   function rateReviewCard(id, rating) {
     const card = (state.reviewCards || []).find(item => item.id === id);
