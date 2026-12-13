@@ -1,39 +1,30 @@
-# Dutch Steps
+# Dutch Steps app
 
-A small, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. A separate `theme.css` layer holds the neutral-bright palette. It has no build step and no account or server requirement.
+A static, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. There is no framework, package install, build step, account, or server requirement.
 
-The app includes separate daily session logs, minutes, current and best streaks, weekly activity calendars, and one-tap check-ins for Duolingo and Brulingua; a free-resource hub for NedBox, NT2 TaalMenu, Oefenen.nl, NOS easy-language news, and a top-of-dashboard four-skill daily panel with 8-minute starter sessions, plus an optional expandable spaced-recall deck; a daily BRUZZ reading/listening routine with separate one-tap logs for all four skills; an interactive grammar map and baseline check; contextual AI coach prompt generation; and a LinkedIn post draft helper.
+For the feature checklist, first-use steps, free-host comparison, privacy details, research notes, and LinkedIn draft, see the [project README](../README.md).
 
-## Use it locally
+## Run locally
 
-Serve this folder from a local web server (service workers and installable app features require localhost or HTTPS):
+Serve this folder from localhost (PWA installation and service workers require localhost or HTTPS):
 
 ```powershell
 cd "path\to\Dutch Learning Project\app"
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000` in a browser. To install it on a phone, deploy it to an HTTPS host, open the site in the phone's browser, then use that browser's “Add to Home Screen” or install option.
+Then open `http://localhost:8000`.
 
 ## Deploy as a static site
 
-The contents of this `app` folder are the site. No build command is needed.
+Publish the contents of this folder as the site root. No build command or environment variables are needed.
 
-- **GitHub Pages:** put these files at the root of a dedicated repository, or publish them with a GitHub Actions workflow. GitHub Free requires the Pages repository to be public.
-- **Vercel:** import the repository and leave the framework preset as “Other”; set the project root to this `app` folder. No build command or output directory is required for these static files. The Hobby plan is for personal, non-commercial use.
-- **Netlify:** import the repository and set the publish directory to `app`, with no build command; or deploy the folder manually. The Free plan currently has usage limits, so check the plan page before relying on it for higher traffic.
+- **Vercel Hobby:** import the repository, set Root Directory to `app`, select `Other`, and leave build/output commands empty. Hobby is free for personal, non-commercial use; usage caps apply. [Plan details](https://vercel.com/docs/plans/hobby)
+- **Netlify Free:** set publish directory to `app` and leave the build command empty. The current Free plan has a 300-credit monthly limit and a hard stop when exhausted. [Credit plan details](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/)
+- **GitHub Pages:** available for public repositories on GitHub Free. Because this source is in `app/`, publish with a GitHub Actions Pages workflow or copy the site files to the publishing root. [Publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## Data and privacy
+## Privacy and storage
 
-Progress is saved to `localStorage` in the browser on the device where you use the app. It is not sent to a server and does not automatically sync between devices. Use the app's JSON export/import for a backup or move. A cloud account would be a separate future feature.
+Progress is saved in browser `localStorage` on the current device and origin. It is not sent to a Dutch Steps server and does not sync automatically. Export a JSON backup before switching from the local copy to a hosted URL or another device.
 
-The AI coach creates a prompt from locally stored progress and copies it for you to use with an AI assistant. This frontend does not call an AI API. The LinkedIn helper copies a draft and opens LinkedIn; you review and publish the post yourself.
-
-The app uses system fonts and makes no third-party requests while you use it. External learning resources open only when selected; the app does not transfer session details to those providers. BRUZZ links point to its current simple-Dutch articles, English page, and listening page; a matching English version is not available for every Dutch story. The service worker caches the app shell after the first visit over HTTPS or localhost.
-
-Learning cards use a simple 1/3/7/14-day retrieval schedule after successful recall and next-day retry after a miss. See the root README for the research basis and limitations.
-
-## Current limitation
-
-There is no login or cloud database. Entries stay on the device/browser and site origin where they were created. Opening the local copy and the deployed URL creates separate browser storage; use JSON export/import to move a backup. A later cross-device version could add Supabase Auth + Postgres, but that means handling account credentials and private learning data, so it is intentionally outside this first version.
-
+The AI coach builds prompts from local data but does not call an LLM API. The learner chooses an AI assistant and pastes the generated prompt there. Duolingo and Brulingua activity is manually logged; neither service is connected to Dutch Steps.
