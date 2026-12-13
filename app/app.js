@@ -186,7 +186,7 @@
     state.sessions.push({
       date: dateKey(new Date()), minutes: duration,
       focus: platform ? `${platform} lesson` : focus,
-      note: platform ? 'Daily check-in' : 'Daily BRUZZ reading and four-skill practice',
+      note: platform ? 'Daily check-in' : `Quick ${focus.toLowerCase()} practice`,
       error: '', next: ''
     });
     saveState(); renderHome(); renderProgress();

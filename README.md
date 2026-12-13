@@ -18,7 +18,7 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 
 - **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and separate Duolingo and Brulingua streaks, weekly calendars, quick check-ins, and minutes.
 - **Free resource hub:** links to NedBox, NT2 TaalMenu, Oefenen.nl, NOS Journaal in Makkelijke Taal, and BRUZZ live reading/listening pages for extra Belgian Dutch, structured NT2, everyday language, and four-skill practice.
-- **Daily article routine:** opens the latest BRUZZ Eenvoudig Nederlands articles, English context, and BRUZZ listening; includes short speaking, writing, and vocabulary prompts plus a one-tap reading log. BRUZZ hosts and controls the article content; English summaries or matching translations vary by story.
+- **Daily article routine:** opens the latest BRUZZ Eenvoudig Nederlands articles, English context, and BRUZZ listening; includes short speaking, writing, and vocabulary prompts plus one-tap logging for reading, listening, speaking, and writing. BRUZZ hosts and controls the article content; English summaries or matching translations vary by story.
 - **Roadmap:** organizes learning into a starting diagnostic, B1 foundations, B1-to-B2 range, and continued fluency practice.
 - **Grammar map:** tracks all 21 booklet topics as not started, practising, review again, or secure; topics can be filtered by suggested study group.
 - **Baseline check:** provides ten grammar prompts, a short writing task, and self-ratings for reading, listening, speaking, writing, grammar, and conversational repair.

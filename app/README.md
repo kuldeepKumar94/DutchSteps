@@ -2,7 +2,7 @@
 
 A small, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. A separate `theme.css` layer holds the neutral-bright palette. It has no build step and no account or server requirement.
 
-The app includes separate daily session logs, minutes, current and best streaks, weekly activity calendars, and one-tap check-ins for Duolingo and Brulingua; a free-resource hub for NedBox, NT2 TaalMenu, Oefenen.nl, NOS easy-language news, and a daily BRUZZ reading/listening routine; an interactive grammar map and baseline check; contextual AI coach prompt generation; and a LinkedIn post draft helper.
+The app includes separate daily session logs, minutes, current and best streaks, weekly activity calendars, and one-tap check-ins for Duolingo and Brulingua; a free-resource hub for NedBox, NT2 TaalMenu, Oefenen.nl, NOS easy-language news, and a daily BRUZZ reading/listening routine with separate one-tap logs for all four skills; an interactive grammar map and baseline check; contextual AI coach prompt generation; and a LinkedIn post draft helper.
 
 ## Use it locally
 

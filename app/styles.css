@@ -51,6 +51,8 @@
 .reading-routine strong{font-size:9px;color:#3c3c3c}
 .reading-routine span{font-size:9px;line-height:1.45;color:#717c73}
 .daily-reading>.tiny-note{margin-bottom:0}
+.skill-log-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 8px}
+.skill-log-row .button{padding:8px 9px;font-size:9px}
 .home-extras{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
 .ai-coach-card,.linkedin-card{padding:20px}
 .ai-card-heading{display:flex;align-items:center;gap:11px}
@@ -76,7 +78,7 @@
 .free-resource-card strong{font:750 14px/1.25 var(--display);letter-spacing:-.025em;color:#29483a}
 .free-resource-card>span:not(.resource-type):not(.resource-open){font-size:9px;line-height:1.5;color:#78857e}
 .free-resource-card .resource-open{margin-top:auto;font-size:9px;font-weight:700;color:#347458}
-@media(max-width:760px){.home-extras{grid-template-columns:1fr;gap:10px}.ai-coach-card,.linkedin-card{padding:16px}.brulingua-metrics strong{font-size:17px}.brulingua-metrics small{font-size:7px}.habit-actions{align-items:flex-start;flex-direction:column}.quick-log-button{width:100%}.daily-reading{padding:15px}.daily-reading h2{font-size:17px}.reading-links,.reading-routine{grid-template-columns:1fr;gap:7px}.reading-link{padding:10px}.daily-reading-head .subtle{font-size:10px}}
+@media(max-width:760px){.home-extras{grid-template-columns:1fr;gap:10px}.ai-coach-card,.linkedin-card{padding:16px}.brulingua-metrics strong{font-size:17px}.brulingua-metrics small{font-size:7px}.habit-actions{align-items:flex-start;flex-direction:column}.quick-log-button{width:100%}.daily-reading{padding:15px}.daily-reading h2{font-size:17px}.reading-links,.reading-routine{grid-template-columns:1fr;gap:7px}.reading-link{padding:10px}.daily-reading-head .subtle{font-size:10px}.skill-log-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1050px){.free-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.free-resources{margin-top:15px}.section-heading{align-items:flex-start;flex-direction:column;gap:4px}.section-heading h2{font-size:17px}.free-resource-grid{grid-template-columns:1fr;gap:7px}.free-resource-card{min-height:0;padding:13px}.free-resource-card>span:not(.resource-type):not(.resource-open){font-size:10px}}
 
