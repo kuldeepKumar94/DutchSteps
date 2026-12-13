@@ -121,13 +121,35 @@
       const d = new Date(`${item.date}T00:00:00`);
       return !Number.isNaN(d.getTime()) && d >= weekStartDate;
     }).reduce((sum, item) => sum + (Number(item.minutes) || 0), 0);
+    const weekDays = [];
+    for (let offset = 0; offset < 7; offset += 1) {
+      const day = new Date(weekStartDate.getFullYear(), weekStartDate.getMonth(), weekStartDate.getDate() + offset);
+      weekDays.push({ key: dateKey(day), label: ['M', 'T', 'W', 'T', 'F', 'S', 'S'][offset] });
+    }
     return {
       sessions: sessions.length,
       minutes: sessions.reduce((sum, item) => sum + (Number(item.minutes) || 0), 0),
       weekMinutes,
       current,
-      best
+      best,
+      today: dateSet.has(todayKey),
+      weekDays: weekDays.map(day => ({ ...day, done: dateSet.has(day.key) }))
     };
+  }
+  function habitMessage(summary, platform) {
+    if (summary.today) return 'Today is logged. Nice work!';
+    if (summary.current > 0) return `Log today to keep your ${summary.current}-day streak going.`;
+    if (summary.weekDays.some(day => day.done)) return 'You have momentum this week. Add a short session today.';
+    return `Start your ${platform} rhythm with 10 focused minutes.`;
+  }
+  function renderQuickTracker(platform, summary) {
+    const key = platform.toLowerCase();
+    const week = document.getElementById(`${key}-week-days`);
+    week.innerHTML = summary.weekDays.map(day => `<span class="habit-day ${day.done ? 'done' : ''} ${day.key === dateKey(new Date()) ? 'today' : ''}" aria-label="${day.key}: ${day.done ? 'practice logged' : 'no practice logged'}"><span>${day.label}</span><i>${day.done ? '✓' : '·'}</i></span>`).join('');
+    document.getElementById(`${key}-habit-message`).textContent = habitMessage(summary, platform);
+    const button = document.querySelector(`[data-quick-log="${platform}"]`);
+    button.disabled = summary.today;
+    button.textContent = summary.today ? 'Done today ✓' : `Log today’s ${platform}`;
   }
   function secureCount() { return topics.filter((_, i) => state.chapterStatus[i] === 'secure').length; }
   function renderHome() {
@@ -151,7 +173,24 @@
       document.getElementById(`${key}-minutes`).textContent = summary.minutes;
       document.getElementById(`${key}-week`).textContent = summary.weekMinutes;
       document.getElementById(`${key}-best`).textContent = summary.best;
+      renderQuickTracker(platform, summary);
     });
+  }
+  function quickLog(focus, minutes) {
+    const platform = ['Duolingo', 'Brulingua'].includes(focus) ? focus : null;
+    if (platform && platformSummary(platform).today) {
+      showToast(`${platform} is already logged for today.`);
+      return;
+    }
+    const duration = Math.max(1, Math.min(600, Number(minutes) || 15));
+    state.sessions.push({
+      date: dateKey(new Date()), minutes: duration,
+      focus: platform ? `${platform} lesson` : focus,
+      note: platform ? 'Daily check-in' : 'Daily BRUZZ reading and four-skill practice',
+      error: '', next: ''
+    });
+    saveState(); renderHome(); renderProgress();
+    showToast(`${platform || focus} logged. Lekker bezig!`);
   }
   function renderRoadmap() {
     document.getElementById('roadmap-list').innerHTML = roadmap.map((phase, i) => `<article class="panel roadmap-card ${phase.current ? 'current' : ''}">
@@ -302,6 +341,11 @@
     if (go) { setView(go.dataset.go); return; }
     const coach = event.target.closest('[data-coach]');
     if (coach) { prepareCoachPrompt(coach.dataset.coach); return; }
+    const quickLogButton = event.target.closest('[data-quick-log]');
+    if (quickLogButton) {
+      const duration = quickLogButton.dataset.defaultMinutes || document.getElementById('quick-log-minutes')?.value || 15;
+      quickLog(quickLogButton.dataset.quickLog, duration); return;
+    }
     const filter = event.target.closest('[data-filter]');
     if (filter) { activeFilter = filter.dataset.filter; renderTopics(); return; }
     const remove = event.target.closest('[data-delete-session]');

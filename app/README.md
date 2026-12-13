@@ -2,7 +2,7 @@
 
 A small, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. A separate `theme.css` layer holds the neutral-bright palette. It has no build step and no account or server requirement.
 
-The app includes separate daily session logs, minutes, and current and best streaks for Duolingo and Brulingua; a free-resource hub for NedBox, NT2 TaalMenu, Oefenen.nl, and NOS easy-language news; an interactive grammar map and baseline check; contextual AI coach prompt generation; and a LinkedIn post draft helper.
+The app includes separate daily session logs, minutes, current and best streaks, weekly activity calendars, and one-tap check-ins for Duolingo and Brulingua; a free-resource hub for NedBox, NT2 TaalMenu, Oefenen.nl, NOS easy-language news, and a daily BRUZZ reading/listening routine; an interactive grammar map and baseline check; contextual AI coach prompt generation; and a LinkedIn post draft helper.
 
 ## Use it locally
 
@@ -29,7 +29,7 @@ Progress is saved to `localStorage` in the browser on the device where you use t
 
 The AI coach creates a prompt from locally stored progress and copies it for you to use with an AI assistant. This frontend does not call an AI API. The LinkedIn helper copies a draft and opens LinkedIn; you review and publish the post yourself.
 
-The app uses system fonts and makes no third-party requests while you use it. External learning resources open only when selected; the app does not transfer session details to those providers. The service worker caches the app shell after the first visit over HTTPS or localhost.
+The app uses system fonts and makes no third-party requests while you use it. External learning resources open only when selected; the app does not transfer session details to those providers. BRUZZ links point to its current simple-Dutch articles, English page, and listening page; a matching English version is not available for every Dutch story. The service worker caches the app shell after the first visit over HTTPS or localhost.
 
 ## Current limitation
 

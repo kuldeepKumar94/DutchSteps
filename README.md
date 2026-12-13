@@ -16,12 +16,13 @@ Dutch Steps turns a grammar reference, structured practice, and learner reflecti
 
 ## Functional overview
 
-- **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and separate Duolingo and Brulingua streaks and minutes.
-- **Free resource hub:** links to NedBox, NT2 TaalMenu, Oefenen.nl, and NOS Journaal in Makkelijke Taal for extra Belgian Dutch, structured NT2, everyday language, and listening practice.
+- **Learning dashboard:** shows total sessions and study time, grammar topics marked secure, weekly rhythm, and separate Duolingo and Brulingua streaks, weekly calendars, quick check-ins, and minutes.
+- **Free resource hub:** links to NedBox, NT2 TaalMenu, Oefenen.nl, NOS Journaal in Makkelijke Taal, and BRUZZ live reading/listening pages for extra Belgian Dutch, structured NT2, everyday language, and four-skill practice.
+- **Daily article routine:** opens the latest BRUZZ Eenvoudig Nederlands articles, English context, and BRUZZ listening; includes short speaking, writing, and vocabulary prompts plus a one-tap reading log. BRUZZ hosts and controls the article content; English summaries or matching translations vary by story.
 - **Roadmap:** organizes learning into a starting diagnostic, B1 foundations, B1-to-B2 range, and continued fluency practice.
 - **Grammar map:** tracks all 21 booklet topics as not started, practising, review again, or secure; topics can be filtered by suggested study group.
 - **Baseline check:** provides ten grammar prompts, a short writing task, and self-ratings for reading, listening, speaking, writing, grammar, and conversational repair.
-- **Session journal:** records date, minutes, activity, notes, recurring errors, and next focus. Duolingo and Brulingua lessons feed their own daily streak and minute totals.
+- **Session journal:** records date, minutes, activity, notes, recurring errors, and next focus. Duolingo and Brulingua lessons feed their own daily streak and minute totals. Dashboard check-in buttons make those sessions quick to record and show the active week at a glance. Daily BRUZZ reading can also be logged with one tap.
 - **Context-aware AI coach:** generates either a short interactive drill prompt or a writing-feedback prompt from the learner’s level, self-ratings, topic statuses, baseline results, recent sessions, and both platform habits. The learner copies the prompt into an AI assistant to continue practice.
 - **LinkedIn project sharing:** prepares a portfolio post, includes the deployed app URL when available, copies the draft, and opens LinkedIn for the learner to review and publish it. An Open Graph description and social preview image are included.
 - **Data portability:** exports and imports the complete learning state as JSON.
@@ -33,11 +34,34 @@ These links open the providers in a new tab. Dutch Steps does not sign in to the
 
 | Resource | Best for | Cost and access |
 |---|---|---|
+| [BRUZZ Eenvoudig Nederlands](https://www.bruzz.be/eenvoudig-nederlands) | Current Brussels stories in simpler Dutch for learners; open the newest article | Free to read; content stays on BRUZZ |
+| [BRUZZ English](https://www.bruzz.be/?lang=en) | English context and English-language BRUZZ stories; translated summaries depend on the story | Free to read |
 | [NedBox](https://www.nedbox.be/) | Belgian Dutch vocabulary, grammar, and skill practice using videos, articles, and exercises | Free; an account is optional |
 | [NT2 TaalMenu](https://nt2taalmenu.nl/) | Structured NT2 exercises from beginner levels through B1 and B2, including exam preparation | Free online practice |
 | [Oefenen.nl](https://oefenen.nl/) | Everyday language and practical life topics in self-paced activities | Free account required |
 | [NOS Journaal in Makkelijke Taal](https://nos.nl/programmas) | Listening practice with calmer Dutch news, fewer topics, and more explanation | Public news; NPO playback availability may vary by region |
+| [BRUZZ Luister](https://www.bruzz.be/luister) | Brussels radio and audio reports for extra listening exposure | Free to listen; live stream and archive vary by programme |
 
+
+## A realistic B1-to-B2 study plan
+
+There is no universal timeline for language learning. Cambridge University Press’s illustrative adult English-learning example estimates about **180–260 learning hours for B1 to B2**, and explicitly notes that outcomes vary with learner context and that its examples are not empirically validated. Use this only as a planning reference for Dutch, not a Dutch-specific promise or a guarantee of fluency. [Cambridge University Press: How long does it take to learn a language?](https://www.cambridge.org/elt/blog/wp-content/uploads/2018/10/How-long-does-it-take-to-learn-a-foreign-language.pdf)
+
+| Time available | Approximate study total | What to expect |
+|---|---:|---|
+| 1 month at 60 minutes/day | 30 hours | Build consistency, expose gaps, and improve a few targeted skills; a full B1-to-B2 jump is unlikely. |
+| 3 months at 60 minutes/day | 90 hours | Meaningful progress is realistic; reaching full B2 across all skills may take longer. |
+| 3 months at 90 minutes/day | 135 hours | A strong, balanced study block with feedback and regular speaking; still below the 180–260-hour reference range. |
+| 3 months near 2–3 hours/day | 180–270 hours | Roughly matches the reference range; intensive and not a guaranteed outcome. |
+
+### Suggested 90-minute day
+
+- 15 minutes: Duolingo for a lightweight daily habit; log the actual time spent.
+- 30 minutes: Brulingua lesson or a targeted NT2 TaalMenu/NedBox activity.
+- 25 minutes: read a current BRUZZ story in simple Dutch; check English context where available, then listen to a related BRUZZ report or NOS item.
+- 20 minutes: retell the story aloud, write five sentences, and review three useful phrases. Seek correction from a teacher, language partner, or AI coach.
+
+Aim for five or six focused days each week and one lighter review/rest day. Rotate the main emphasis across reading, listening, speaking, and writing so all four skills receive active practice. Keep the minutes honest: app streaks are a useful habit signal, not proof of CEFR progress. Revisit a baseline or get feedback every four weeks.
 ## AI-native workflow
 
 AI is part of the learning loop: practice history and weak points shape the next tutor prompt, and feedback can be turned into the following study task. This implementation does **not** call an LLM API from the app. It does not contain API credentials, send learner data to an app server, or provide automatic cross-device sync. The learner chooses an AI assistant and copies in the generated context. An API-backed coach would require a secure serverless function, managed API key, and a separate privacy design.
