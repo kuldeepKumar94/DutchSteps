@@ -69,15 +69,56 @@ The Duolingo and Brulingua streaks are based on your manual check-ins; they are 
 
 ## Technical overview
 
-| Layer | Implementation |
-|---|---|
-| UI | Semantic HTML in `app/index.html` |
-| Styling | Mobile-first CSS in `app/styles.css`, plus `app/theme.css` palette layer |
-| Application logic | Vanilla JavaScript; no framework, package install, or build step |
-| Local persistence | Browser `localStorage`; no network writes for learning data |
-| Backup | JSON export and validated JSON import |
-| Offline/PWA | Web manifest, icons, and service worker shell cache; HTTPS or localhost required |
-| Hosting | GitHub Pages, Vercel, or Netlify static hosting |
+| Layer | Implementation | Why this choice |
+|---|---|---|
+| UI | Semantic HTML in `app/index.html` | Direct browser support, accessible structure, and no component framework to maintain. |
+| Styling | Mobile-first CSS in `app/styles.css` and `app/theme.css` | Keeps the interface responsive and lets the neutral green visual theme evolve separately from layout rules. |
+| Application logic | Vanilla JavaScript in `app/app.js` | The current workflows are small enough to work without a framework, build chain, or dependency updates. |
+| Local persistence | Browser `localStorage` | Progress works without an account or backend and stays in the current browser. The trade-off is no automatic sync between devices. |
+| Backup | JSON export and validated JSON import | Lets learners carry progress between browser origins without a database or account system. |
+| Offline/PWA | `app.webmanifest`, icons, and `sw.js` shell cache | Supports home-screen installation and cached app files on HTTPS or localhost. |
+| Hosting | Static hosting on GitHub Pages, Vercel, or Netlify | The app has no server process, build command, or environment variables, so it can fit free static-hosting plans. |
+
+### Why there is no framework or server
+
+Dutch Steps is a personal learning companion, not a multi-user service. A static site keeps the project easy to understand, inexpensive to host, and simple to deploy from the `app/` directory. It also avoids sending study history to a Dutch Steps backend. If the project later adds accounts, synchronized progress, or direct AI model calls, it will need a reviewed backend and a new privacy and security design.
+
+### Repository structure
+
+```text
+DutchSteps/
+├── README.md                  # Product guide, setup, hosting, research, and AI workflow
+├── screenshots/               # App screenshots for the repository and portfolio
+└── app/
+    ├── index.html             # Today screen and the Roadmap, Grammar, Baseline, and Progress views
+    ├── app.js                 # Navigation, study logs, streak calculations, backups, and AI prompt builder
+    ├── styles.css             # Base layout and responsive component styles
+    ├── theme.css              # Neutral green palette and focused Today-screen styles
+    ├── app.webmanifest        # Installable PWA metadata
+    ├── sw.js                  # Offline cache for the app shell
+    ├── icon.svg               # Vector app icon
+    ├── icon-192.png            # Android/PWA icon
+    ├── icon-512.png            # High-resolution PWA icon
+    ├── apple-touch-icon.png    # iOS home-screen icon
+    ├── social-preview.png      # Social sharing preview image
+    └── README.md               # App-specific run, deploy, and privacy notes
+```
+
+The private Nedaca grammar PDF is a learning reference, not a project asset, and is not included in this repository.
+
+### How the learning and AI interaction works
+
+1. **Choose a daily task.** The Today screen links to a BRUZZ easy-Dutch story list and suggests a short action for reading, listening, speaking, and writing. The learner chooses the story on BRUZZ; Dutch Steps links to the publisher and does not copy its articles.
+2. **Practise and record it.** The learner marks a skill after practising. Duolingo and Brulingua are opened separately and checked in manually; Dutch Steps calculates streaks from those check-ins rather than reading activity from either service.
+3. **Build useful context.** Baseline answers, grammar statuses, session notes, and recurring errors remain in the browser. The learner can export a JSON backup at any time.
+4. **Ask an AI coach for help.** Dutch Steps assembles a prompt using selected local progress and a coaching goal. The learner reviews the prompt, copies it into an AI assistant they choose, and decides what to send. The AI assistant returns feedback in that separate chat; the app does not call a model API or receive the response automatically.
+5. **Turn feedback into practice.** The learner can use the returned feedback to choose the next short task and record the recurring pattern in the session journal or recall deck.
+
+In this version, “AI-native” describes a learning workflow designed to work with an AI coach. It does not mean that a model runs inside Dutch Steps. The prompt handoff is visible and learner-controlled.
+
+### How the project is being built with AI
+
+The learner owns the goal and product decisions: they describe the Dutch-learning needs, choose which resources and tracking matter, review the running screen, and steer changes with feedback. The AI coding assistant helps brainstorm and research options, implements the requested interface and documentation changes, and presents a preview for review. The learner decides whether a result is ready to publish. This is an iterative human-led workflow, not an autonomous agent publishing changes or making study decisions.
 
 ## LinkedIn post draft
 
@@ -101,3 +142,4 @@ Before posting:
 - [ ] Review the AI description and feature claims.
 - [ ] Personalize the post with what you learned building it.
 - [ ] Publish it from your LinkedIn account.
+
