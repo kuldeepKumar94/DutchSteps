@@ -6,7 +6,7 @@ A mobile-first Dutch learning companion for moving from B1 toward B2 and greater
 
 Use this checklist to see what is already included. Check items off as you try them.
 
-- [ ] **Daily four-skill practice:** the dashboard puts Reading, Listening, Speaking, and Writing first, with an 8-minute starter task and a one-tap log for each (32 minutes total).
+- [ ] **Daily four-skill practice:** the Today screen gives one 5-minute task each for Reading, Listening, Speaking, and Writing (about 20 minutes total), with a one-tap log for each.
 - [ ] **Duolingo habit tracker:** open Duolingo, practise there, then record minutes in Dutch Steps. See today’s check-in, weekly activity, current streak, best streak, and time.
 - [ ] **Brulingua habit tracker:** the same manual check-in flow, with a direct Brulingua link and its own streak and time.
 - [ ] **Spaced-recall cards:** add a prompt and answer in Progress log; try to remember before revealing. Remembered cards return after 1, 3, 7, and 14 days; missed cards return the next day.
@@ -32,7 +32,7 @@ Use this checklist to see what is already included. Check items off as you try t
 
 2. **Make it yours.** Complete the baseline check and set a weekly target that fits your schedule.
 
-3. **Try the daily four-skill set.** Practise the small task on each tile. Log a skill after you do it; the app stores check-ins in this browser.
+3. **Try the daily four-skill set.** Start with the BRUZZ story, then follow the four short tasks on Today. Log each skill after you practise; the app stores check-ins in this browser.
 
 4. **Start a recall deck.** In Progress log, add a useful Dutch phrase or grammar cue and its answer. Review due cards from the optional section on the dashboard.
 
@@ -63,7 +63,7 @@ The Duolingo and Brulingua streaks are based on your manual check-ins; they are 
 ## Learning design and research
 
 - Retrieval practice and distributed practice are among the higher-utility strategies in a broad review of learning techniques. [Dunlosky et al. (2013)](https://pubmed.ncbi.nlm.nih.gov/26173288/)
-- For language courses, Nation’s four-strands framework recommends balancing meaning-focused input, meaning-focused output, language-focused learning, and fluency development. The app’s equal 8-minute skill tiles are a practical starter routine, not an experimentally established daily dose. [Nation (2007), The Four Strands](https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf)
+- For language courses, Nation’s four-strands framework recommends balancing meaning-focused input, meaning-focused output, language-focused learning, and fluency development. The app’s 5-minute tasks are a practical starter routine, not an experimentally established daily dose. [Nation (2007), The Four Strands](https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf)
 - Task-based language teaching emphasizes meaningful interaction around authentic tasks; a meta-analysis found positive outcomes in long-term classroom programmes, with effects depending on programme context. [Bryfonski & McKay (2019)](https://journals.sagepub.com/doi/full/10.1177/1362168817744389)
 - Spaced retrieval in adult second-language vocabulary has promising support, though much of the evidence is from laboratory studies. The app’s 1/3/7/14-day review schedule is a simple local heuristic, not an adaptive memory model. [Nakata & Webb (2019)](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/review-of-laboratory-studies-of-adult-second-language-vocabulary-training/18F0A5D1FFC829CE05931B2EEE83124A)
 
