@@ -147,19 +147,22 @@
     const week = document.getElementById(`${key}-week-days`);
     week.innerHTML = summary.weekDays.map(day => `<span class="habit-day ${day.done ? 'done' : ''} ${day.key === dateKey(new Date()) ? 'today' : ''}" aria-label="${day.key}: ${day.done ? 'practice logged' : 'no practice logged'}"><span>${day.label}</span><i>${day.done ? '✓' : '·'}</i></span>`).join('');
     document.getElementById(`${key}-habit-message`).textContent = habitMessage(summary, platform);
-    const button = document.querySelector(`[data-quick-log="${platform}"]`);
-    button.disabled = summary.today;
-    button.textContent = summary.today ? 'Done today ✓' : `Log today’s ${platform}`;
+    document.querySelectorAll(`[data-quick-log="${platform}"]`).forEach(button => {
+      button.disabled = summary.today;
+      if (button.classList.contains('today-habit-button')) button.textContent = summary.today ? 'Logged today ✓' : 'Log today';
+      else button.textContent = summary.today ? 'Done today ✓' : `Log today’s ${platform}`;
+    });
+    const compactCard = document.querySelector(`[data-today-platform="${platform}"]`);
+    if (compactCard) {
+      compactCard.querySelector('[data-today-streak]').textContent = summary.current;
+      compactCard.querySelector('[data-today-week]').textContent = summary.weekMinutes;
+      compactCard.classList.toggle('is-logged', summary.today);
+    }
   }
   function secureCount() { return topics.filter((_, i) => state.chapterStatus[i] === 'secure').length; }
   function renderHome() {
     const count = sessionsThisWeek();
     const target = Math.max(1, Number(state.weeklyTarget) || 4);
-    const secure = secureCount();
-    document.getElementById('stat-sessions').textContent = state.sessions.length;
-    document.getElementById('stat-minutes').textContent = totalMinutes();
-    document.getElementById('stat-secure').textContent = secure;
-    document.getElementById('grammar-progress').style.width = `${Math.round(secure / topics.length * 100)}%`;
     document.getElementById('week-count').textContent = count;
     document.getElementById('week-target').textContent = target;
     const percent = Math.min(100, Math.round(count / target * 100));
@@ -175,6 +178,8 @@
       document.getElementById(`${key}-best`).textContent = summary.best;
       renderQuickTracker(platform, summary);
     });
+    const date = document.getElementById('today-date');
+    if (date) date.textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date()).toUpperCase();
     renderLearningLoop();
   }
   function quickLog(focus, minutes) {
@@ -216,6 +221,16 @@
     });
     document.getElementById('daily-skills-count').textContent = `${doneCount} / 4 done`;
     document.getElementById('daily-skills-progress').style.width = `${doneCount * 25}%`;
+  }
+  function mountCompactHome() {
+    const home = document.getElementById('view-home');
+    const more = document.getElementById('today-more');
+    const keepForMore = new Set(['spaced-recall-panel', 'home-columns', 'free-resources', 'tip-banner', 'home-extras']);
+    [...home.children].forEach(child => {
+      if (child.classList.contains('today-home') || child === more) return;
+      if ([...child.classList].some(className => keepForMore.has(className))) more.append(child);
+      else child.remove();
+    });
   }
   function rateReviewCard(id, rating) {
     const card = (state.reviewCards || []).find(item => item.id === id);
@@ -380,7 +395,7 @@
     if (coach) { prepareCoachPrompt(coach.dataset.coach); return; }
     const quickLogButton = event.target.closest('[data-quick-log]');
     if (quickLogButton) {
-      const duration = quickLogButton.dataset.defaultMinutes || document.getElementById('quick-log-minutes')?.value || 15;
+      const duration = quickLogButton.dataset.defaultMinutes || document.getElementById('today-minutes')?.value || document.getElementById('quick-log-minutes')?.value || 15;
       quickLog(quickLogButton.dataset.quickLog, duration); return;
     }
     const revealReview = event.target.closest('[data-reveal-review]');
@@ -457,9 +472,9 @@
   });
   document.getElementById('import-file').addEventListener('change', event => { importData(event.target.files[0]); event.target.value = ''; });
   document.getElementById('session-date').value = new Date().toLocaleDateString('en-CA');
+  mountCompactHome();
   renderAll();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
 })();
-
