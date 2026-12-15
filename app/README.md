@@ -1,30 +1,29 @@
 # Dutch Steps app
 
-A static, mobile-first Dutch learning SPA built with plain HTML, CSS, and JavaScript. There is no framework, package install, build step, account, or server requirement.
-
-For the feature checklist, first-use steps, free-host comparison, privacy details, research notes, and LinkedIn draft, see the [project README](../README.md).
+React and TypeScript single-page app for Dutch learning, using Zustand for browser-persisted learner progress.
 
 ## Run locally
 
-Serve this folder from localhost (PWA installation and service workers require localhost or HTTPS):
-
-```powershell
-cd "path\to\Dutch Learning Project\app"
-python -m http.server 8000
+```sh
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000`.
+Vite prints a local URL to open in a browser. Run `npm run build` to create the static `dist/` folder.
 
-## Deploy as a static site
+## Structure
 
-Publish the contents of this folder as the site root. No build command or environment variables are needed.
+- `src/pages/` — Today, Roadmap, Grammar, Baseline, and Progress screens.
+- `src/components/` — shared navigation shell, headings, and notifications.
+- `src/constants/app.ts` — routes, navigation, practice options, defaults, and review intervals.
+- `src/constants/resources.ts` — external learning, habit-tracking, and sharing URLs.
+- `src/store/learningStore.ts` — Zustand state, actions, persistence, and previous-version data migration.
+- `src/data/learning.ts` — grammar topics, baseline questions, and roadmap content.
+- `src/lib/` — date and streak calculations, answer normalization, and contextual coach prompts.
+- `public/` — install icons, manifest, social preview, and service worker.
 
-- **Vercel Hobby:** import the repository, set Root Directory to `app`, select `Other`, and leave build/output commands empty. Hobby is free for personal, non-commercial use; usage caps apply. [Plan details](https://vercel.com/docs/plans/hobby)
-- **Netlify Free:** set publish directory to `app` and leave the build command empty. The current Free plan has a 300-credit monthly limit and a hard stop when exhausted. [Credit plan details](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/)
-- **GitHub Pages:** available for public repositories on GitHub Free. Because this source is in `app/`, publish with a GitHub Actions Pages workflow or copy the site files to the publishing root. [Publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+## Stack and hosting
 
-## Privacy and storage
+React composes the screens, TypeScript makes domain data explicit, Zustand manages local progress, React Router provides page navigation, and Vite creates the static production build. There is no backend or direct AI API call. Deploy with project root `app`, build command `npm run build`, and output directory `dist` on Vercel, Netlify, or GitHub Pages Actions.
 
-Progress is saved in browser `localStorage` on the current device and origin. It is not sent to a Dutch Steps server and does not sync automatically. Export a JSON backup before switching from the local copy to a hosted URL or another device.
-
-The AI coach builds prompts from local data but does not call an LLM API. The learner chooses an AI assistant and pastes the generated prompt there. Duolingo and Brulingua activity is manually logged; neither service is connected to Dutch Steps.
+For full features, privacy notes, learning design, deployment details, and the AI-assisted project workflow, read the [project README](../README.md).

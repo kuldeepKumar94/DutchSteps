@@ -1,127 +1,21 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#58cc02">
-  <meta name="description" content="A personal Dutch learning dashboard from B1 toward B2, with free Dutch resources and daily practice tracking.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Dutch Steps — AI-assisted Dutch learning">
-  <meta property="og:description" content="A mobile-first learning companion from A2 toward B2, with free Dutch resources, Duolingo and Brulingua streak tracking, and contextual AI coaching prompts.">
-  <meta property="og:image" content="social-preview.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Dutch Steps — B1 to B2</title>
-  <link rel="manifest" href="app.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Dutch Steps home">
-        <span class="brand-mark" aria-hidden="true">NL</span>
-        <span><strong>Dutch Steps</strong><small>Your learning path</small></span>
-      </a>
-      <nav class="side-nav">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Today</button>
-        <button class="nav-item" data-view="roadmap"><span class="nav-icon">↗</span>Roadmap</button>
-        <button class="nav-item" data-view="grammar"><span class="nav-icon">Aa</span>Grammar map</button>
-        <button class="nav-item" data-view="baseline"><span class="nav-icon">✓</span>Baseline check</button>
-        <button class="nav-item" data-view="progress"><span class="nav-icon">◷</span>Progress log</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="local-note"><span class="status-dot"></span><span><strong>Saved on this device</strong><small>Your progress stays private in this browser.</small></span></div>
-        <button class="text-button" id="export-button">↓ Export a backup</button>
-        <button class="text-button" id="import-button">↑ Import a backup</button>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">NL</span><strong>Dutch Steps</strong></div>
-        <div class="topbar-right"><span class="level-pill">B1 <span>→</span> B2 goal</span><button class="icon-button" id="top-export" aria-label="Export progress">↥</button></div>
-      </header>
-      <div class="content-wrap">
-        <section class="view active" id="view-home" aria-labelledby="page-title">
-          <section class="today-home" aria-label="Today's Dutch practice">
-            <header class="today-heading">
-              <div><p class="eyebrow" id="today-date">TODAY</p><h1 id="page-title">Your Dutch, today</h1><p class="today-subtitle">One story. Four useful ways to practise. About 20 minutes.</p></div>
-              <div class="today-completion"><strong id="daily-skills-count">0 / 4</strong><span>skills done</span></div>
-            </header>
-            <div class="today-progress-track" aria-label="Today's skill progress"><span id="daily-skills-progress"></span></div>
-            <article class="today-story">
-              <div class="today-story-copy"><span class="today-story-tag">TODAY’S READING</span><h2>A short story from Brussels</h2><p>Choose the newest easy Dutch story. Use the same story for your speaking and writing.</p></div>
-              <div class="today-story-actions"><a class="button button-primary" href="https://www.bruzz.be/eenvoudig-nederlands" target="_blank" rel="noreferrer">Open BRUZZ in Dutch ↗</a><a class="today-english-link" href="https://www.bruzz.be/?lang=en" target="_blank" rel="noreferrer">English context ↗</a></div>
-            </article>
-            <div class="today-skill-list" aria-label="Four skills">
-              <article class="today-skill-row"><span class="today-skill-number">01</span><div class="today-skill-copy"><div><h3>Read</h3><span class="today-skill-time">5 min</span></div><p>Read once for the main idea. Save one useful phrase.</p></div><span class="today-skill-status" data-loop-status="reading">Next</span><button class="today-log-button" data-quick-log="Reading" data-default-minutes="5">Log</button></article>
-              <article class="today-skill-row"><span class="today-skill-number">02</span><div class="today-skill-copy"><div><h3>Listen</h3><span class="today-skill-time">5 min</span></div><p>Replay a short audio clip. Catch three words or phrases. <a class="today-inline-link" href="https://www.bruzz.be/luister" target="_blank" rel="noreferrer">Open BRUZZ audio ↗</a></p></div><span class="today-skill-status" data-loop-status="listening">Next</span><button class="today-log-button" data-quick-log="Listening" data-default-minutes="5">Log</button></article>
-              <article class="today-skill-row"><span class="today-skill-number">03</span><div class="today-skill-copy"><div><h3>Speak</h3><span class="today-skill-time">5 min</span></div><p>Retell the story aloud, then add your opinion.</p></div><span class="today-skill-status" data-loop-status="speaking">Next</span><button class="today-log-button" data-quick-log="Speaking" data-default-minutes="5">Log</button></article>
-              <article class="today-skill-row"><span class="today-skill-number">04</span><div class="today-skill-copy"><div><h3>Write</h3><span class="today-skill-time">5 min</span></div><p>Write three sentences. Reuse the phrase you saved.</p></div><span class="today-skill-status" data-loop-status="writing">Next</span><button class="today-log-button" data-quick-log="Writing" data-default-minutes="5">Log</button></article>
-            </div>
-            <section class="today-habits" aria-labelledby="today-habits-title">
-              <div class="today-habits-heading"><div><p class="eyebrow">YOUR DAILY HABITS</p><h2 id="today-habits-title">Log your language apps</h2></div><label for="today-minutes">Minutes <input id="today-minutes" type="number" min="1" max="600" value="10"></label></div>
-              <div class="today-platforms">
-                <article class="today-platform" data-today-platform="Duolingo"><div class="today-platform-name"><strong>Duolingo</strong><a href="https://www.duolingo.com/" target="_blank" rel="noreferrer">Open ↗</a></div><div class="today-platform-facts"><strong><span data-today-streak>0</span><small>day streak</small></strong><strong><span data-today-week>0</span><small>min this week</small></strong></div><button class="today-habit-button" data-quick-log="Duolingo">Log today</button></article>
-                <article class="today-platform" data-today-platform="Brulingua"><div class="today-platform-name"><strong>Brulingua</strong><a href="https://brulingua.be/en/" target="_blank" rel="noreferrer">Open ↗</a></div><div class="today-platform-facts"><strong><span data-today-streak>0</span><small>day streak</small></strong><strong><span data-today-week>0</span><small>min this week</small></strong></div><button class="today-habit-button" data-quick-log="Brulingua">Log today</button></article>
-              </div>
-              <p class="today-habits-note">Check-ins are manual. Dutch Steps does not connect to either service.</p>
-            </section>
-          </section>
-          <details class="today-more" id="today-more"><summary><span><strong>More tools and progress</strong><small>Grammar, weekly rhythm, resources, recall, and AI coach</small></span><span aria-hidden="true">＋</span></summary>
-<details class="spaced-recall-panel"><summary><span><strong>Optional · spaced recall</strong><small>Retrieve a saved phrase or grammar point before checking it.</small></span><span class="recall-summary-count"><strong id="recall-due-count">0 due</strong><small id="recall-deck-count">0 saved</small></span></summary><div id="recall-card-host"></div></details>          
-<div class="home-columns">
-            <article class="panel focus-panel"><div class="panel-heading"><div><p class="eyebrow">THIS WEEK</p><h2>Your study rhythm</h2></div><button class="link-button" data-go="progress">Log a session <span>→</span></button></div><div class="rhythm-row"><div class="rhythm-copy"><strong><span id="week-count">0</span> of <span id="week-target">4</span> sessions</strong><p>Flexible target. Update it in your progress log.</p></div><div class="week-progress"><div class="week-ring"><strong id="week-percent">0%</strong></div></div></div><div class="rhythm-foot"><span class="status-dot"></span><span id="rhythm-message">Start with one short session this week.</span></div></article>
-            <article class="panel resource-panel"><p class="eyebrow">YOUR TOOLKIT</p><h2>Learn, then use it</h2><a class="resource-link" href="https://brulingua.be/en/" target="_blank" rel="noreferrer"><span class="resource-symbol">B</span><span><strong>Brulingua</strong><small>Lessons, live classes & practice</small></span><span class="out-arrow">↗</span></a><a class="resource-link" href="https://www.duolingo.com/" target="_blank" rel="noreferrer"><span class="resource-symbol">D</span><span><strong>Duolingo</strong><small>Short daily practice</small></span><span class="out-arrow">↗</span></a><button class="resource-link resource-action" data-go="grammar"><span class="resource-symbol book">Aa</span><span><strong>Nedaca grammar map</strong><small>21 topics, in a practical order</small></span><span class="out-arrow">→</span></button><div class="brulingua-tracker"><div class="tracker-heading"><span>DAILY PRACTICE</span><span>YOUR CHECK-IN</span></div><p class="tracker-intro">Keep your learning-app habits visible. Log a session here after practising in Duolingo or Brulingua.</p><label class="quick-minutes-label" for="quick-log-minutes">Minutes today <input id="quick-log-minutes" type="number" min="1" max="600" value="15"></label><div class="platform-tracker" data-platform-tracker="Duolingo"><div class="platform-heading"><strong>Duolingo</strong><a href="https://www.duolingo.com/" target="_blank" rel="noreferrer">Open ↗</a></div><div class="brulingua-metrics"><div><strong id="duolingo-streak">0</strong><small>day streak</small></div><div><strong id="duolingo-minutes">0</strong><small>total minutes</small></div><div><strong id="duolingo-week">0</strong><small>week min</small></div><div><strong id="duolingo-best">0</strong><small>best streak</small></div></div><div class="habit-week" id="duolingo-week-days" aria-label="Duolingo activity this week"></div><div class="habit-actions"><span class="habit-message" id="duolingo-habit-message"></span><button class="button button-outline quick-log-button" data-quick-log="Duolingo">Log today’s Duolingo</button></div></div><div class="platform-tracker" data-platform-tracker="Brulingua"><div class="platform-heading"><strong>Brulingua</strong><a href="https://brulingua.be/en/" target="_blank" rel="noreferrer">Open ↗</a></div><div class="brulingua-metrics"><div><strong id="brulingua-streak">0</strong><small>day streak</small></div><div><strong id="brulingua-minutes">0</strong><small>total minutes</small></div><div><strong id="brulingua-week">0</strong><small>week min</small></div><div><strong id="brulingua-best">0</strong><small>best streak</small></div></div><div class="habit-week" id="brulingua-week-days" aria-label="Brulingua activity this week"></div><div class="habit-actions"><span class="habit-message" id="brulingua-habit-message"></span><button class="button button-outline quick-log-button" data-quick-log="Brulingua">Log today’s Brulingua</button></div></div><p class="tiny-note">Streaks are calculated from your check-ins; these services do not provide Dutch Steps with activity data.</p></div><p class="tiny-note">Brulingua availability depends on your residence and registration status.</p></article>
-          </div>
-          
-<section class="free-resources" aria-labelledby="free-resources-title"><div class="section-heading"><div><p class="eyebrow">MORE WAYS TO PRACTISE</p><h2 id="free-resources-title">Free Dutch resources</h2></div><p>Open a resource, practise there, then log the session in Dutch Steps.</p></div><div class="free-resource-grid"><a class="free-resource-card" href="https://www.nedbox.be/" target="_blank" rel="noreferrer"><span class="resource-type">BELGIAN DUTCH · FREE</span><strong>NedBox</strong><span>Practise vocabulary, grammar, and language skills through videos, articles, and exercises.</span><span class="resource-open">Open NedBox ↗</span></a><a class="free-resource-card" href="https://nt2taalmenu.nl/" target="_blank" rel="noreferrer"><span class="resource-type">A1–B2 · FREE</span><strong>NT2 TaalMenu</strong><span>Structured exercises for reading, writing, listening, and speaking, including B1 and B2.</span><span class="resource-open">Open NT2 TaalMenu ↗</span></a><a class="free-resource-card" href="https://oefenen.nl/" target="_blank" rel="noreferrer"><span class="resource-type">EVERYDAY DUTCH · FREE ACCOUNT</span><strong>Oefenen.nl</strong><span>Self-paced language and practical life exercises. Create a free account to start.</span><span class="resource-open">Open Oefenen.nl ↗</span></a><a class="free-resource-card" href="https://nos.nl/programmas" target="_blank" rel="noreferrer"><span class="resource-type">LISTENING · PUBLIC NEWS</span><strong>NOS Journaal in Makkelijke Taal</strong><span>Follow Dutch news with a calmer pace, fewer topics, and more explanation. Playback availability may vary by region.</span><span class="resource-open">Find it on NOS ↗</span></a></div></section>
-          
-<div class="tip-banner"><span class="tip-icon">✧</span><p><strong>Learning tip</strong><br>Close the grammar book and make five new sentences from memory. Retrieval helps a rule become usable.</p><button class="dismiss-tip" aria-label="Dismiss tip">×</button></div>
-          
-<div class="home-extras">
-            <article class="panel ai-coach-card"><div class="ai-card-heading"><span class="ai-mark">✦</span><div><p class="eyebrow">AI COACH · PERSONALIZED TO YOUR PROGRESS</p><h2>Turn your next gap into practice</h2></div></div><p class="subtle">Build a contextual prompt from your level, grammar status, Duolingo and Brulingua sessions, and recent errors. Copy it into the AI assistant you use for coaching.</p><div class="button-row"><button class="button button-primary" data-coach="drill">Make a 10-minute drill</button><button class="button button-outline" data-coach="writing">Get writing feedback</button></div><details class="coach-preview" id="coach-preview"><summary>Preview your prompt</summary><pre id="coach-prompt"></pre></details></article>
-            <article class="panel linkedin-card"><p class="eyebrow">SHARE THE PROJECT</p><h2>Ready for your portfolio</h2><p class="subtle">Prepare a LinkedIn post about Dutch Steps, then review and publish it from your account.</p><button class="button button-outline" id="linkedin-share">Copy LinkedIn post draft ↗</button><div class="share-draft-wrap" id="share-draft-wrap" hidden><textarea id="share-draft" rows="7" readonly aria-label="LinkedIn post draft"></textarea><p class="tiny-note">Review or edit this draft before you post. The app will open LinkedIn in a new tab.</p></div></article>
-          </div>
-        
-          </details>
-        </section>
-<section class="view" id="view-roadmap" aria-labelledby="roadmap-title">
-          <div class="page-heading"><p class="eyebrow">THE BIG PICTURE</p><h1 id="roadmap-title">Your roadmap</h1><p class="lede">Move forward when you can use the skill, not just recognize the rule.</p></div>
-          <div class="roadmap-list" id="roadmap-list"></div>
-          <article class="panel brulingua-panel"><div class="brulingua-badge">B</div><div><p class="eyebrow">A COMPLEMENTARY PRACTICE SOURCE</p><h2>Make Brulingua work for you</h2><p>Try its placement assessment, then use a lesson for structured practice. If live classes or coaching are available to you, use them for speaking and feedback. Pair each lesson with your own written or spoken output.</p><div class="button-row"><a class="button button-primary" href="https://brulingua.be/en/" target="_blank" rel="noreferrer">Open Brulingua ↗</a><a class="inline-link" href="https://brulingua.be/en/support/" target="_blank" rel="noreferrer">Check access details</a></div></div></article>
-        </section>
-
-        <section class="view" id="view-grammar" aria-labelledby="grammar-title">
-          <div class="page-heading"><p class="eyebrow">NEDACA · 21 TOPICS</p><h1 id="grammar-title">Grammar map</h1><p class="lede">Track what you can use. The level groupings here are a study guide, not official CEFR labels.</p></div>
-          <div class="grammar-toolbar"><div class="filter-tabs" role="group" aria-label="Filter grammar topics"><button class="filter-button active" data-filter="all">All topics</button><button class="filter-button" data-filter="foundation">Foundations</button><button class="filter-button" data-filter="range">Build range</button><button class="filter-button" data-filter="nuance">Nuance</button></div><span class="save-hint">Changes save automatically</span></div>
-          <div class="topic-grid" id="topic-grid"></div>
-        </section>
-
-        <section class="view" id="view-baseline" aria-labelledby="baseline-title">
-          <div class="page-heading"><p class="eyebrow">A PERSONAL DIAGNOSTIC</p><h1 id="baseline-title">Baseline check</h1><p class="lede">Try without your notes. This is a starting point, not an official level exam.</p></div>
-          <form id="baseline-form" class="baseline-layout">
-            <div class="baseline-main"><article class="panel quiz-panel"><div class="panel-heading"><div><p class="eyebrow">PART 1 · GRAMMAR</p><h2>Complete each sentence</h2></div><span class="question-count">10 prompts</span></div><div id="quiz-questions"></div></article>
-              <article class="panel writing-panel"><p class="eyebrow">PART 2 · WRITING</p><h2>Tell a short story</h2><p>Write 100-150 words in Dutch about a challenge you solved, a surprise, or a goal you are working toward. Include what happened, why it mattered, and what you learned.</p><label for="baseline-writing" class="sr-only">Your Dutch writing sample</label><textarea id="baseline-writing" rows="7" placeholder="Schrijf hier in het Nederlands…"></textarea><div class="field-foot"><span>Don't use a translator. A couple of dictionary lookups are fine.</span><span id="word-count">0 words</span></div></article>
-            </div>
-            <aside class="baseline-side"><article class="panel rating-panel"><p class="eyebrow">PART 3 · SELF-RATING</p><h2>How does it feel?</h2><p class="subtle">Rate each skill from 1 (hard) to 5 (comfortable).</p><div id="skill-ratings"></div></article><article class="panel context-panel"><p class="eyebrow">MAKE THIS PERSONAL</p><h2>Your reasons & time</h2><label class="field-label" for="goal-context">Where do you want to use Dutch?</label><input id="goal-context" type="text" placeholder="Work, friends, daily life…"><label class="field-label" for="minutes-target">Realistic weekly practice time</label><select id="minutes-target"><option value="2">About 2 sessions</option><option value="4" selected>About 4 sessions</option><option value="6">About 6 sessions</option></select><p class="tiny-note">You can change your target later in Progress log.</p></article><button class="button button-primary submit-baseline" type="submit">Save my baseline <span>→</span></button><div id="baseline-result" aria-live="polite"></div></aside>
-          </form>
-        </section>
-
-        <section class="view" id="view-progress" aria-labelledby="progress-title">
-          <div class="page-heading"><p class="eyebrow">YOUR CONSISTENCY BUILDS SKILL</p><h1 id="progress-title">Progress log</h1><p class="lede">Capture what you did and what deserves another look.</p></div>
-          <div class="progress-layout"><div class="progress-main"><article class="panel session-panel"><div class="panel-heading"><div><p class="eyebrow">ADD A SESSION</p><h2>What did you work on?</h2></div><span class="session-sparkle">✳</span></div><form id="session-form"><div class="form-row"><label class="form-field">Date<input id="session-date" type="date" required></label><label class="form-field">Minutes<input id="session-minutes" type="number" min="1" max="600" value="25" required></label></div><label class="form-field">Focus<select id="session-focus"><option>Grammar</option><option>Duolingo lesson</option><option>Brulingua lesson</option><option>NedBox practice</option><option>NT2 TaalMenu practice</option><option>Oefenen.nl practice</option><option>NOS easy-news listening</option><option>Speaking</option><option>Listening</option><option>Reading</option><option>Writing</option><option>Review</option></select></label><label class="form-field">What did you do?<textarea id="session-note" rows="3" placeholder="e.g. Practised subordinate clauses and wrote 5 examples"></textarea></label><div class="form-row"><label class="form-field">Recurring error or new phrase<input id="session-error" type="text" placeholder="A pattern to revisit"></label><label class="form-field">Next focus<input id="session-next" type="text" placeholder="One small next step"></label></div><button class="button button-primary" type="submit">Save session <span>→</span></button></form></article><article class="panel review-deck-panel"><p class="eyebrow">SPACED RECALL</p><h2>Save a phrase to remember</h2><p class="subtle">Add a useful Dutch phrase or grammar pattern. Retrieve it from the Today screen when it is due.</p><form id="review-card-form"><label class="form-field">Prompt<input id="review-prompt" type="text" placeholder="e.g. Make a sentence with hoewel" required></label><label class="form-field">Answer or example<textarea id="review-answer" rows="2" placeholder="e.g. Hoewel het regent, ga ik wandelen." required></textarea></label><button class="button button-outline" type="submit">Save recall card</button></form></article><article class="panel history-panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Your sessions</h2></div><span id="history-count" class="question-count">0 entries</span></div><div id="session-history" class="session-history"></div></article></div>
-            <aside class="progress-side"><article class="panel target-panel"><p class="eyebrow">WEEKLY RHYTHM</p><h2>Choose a kind target</h2><p class="subtle">Consistency beats cramming. Set a number that fits your real week.</p><label class="field-label" for="weekly-target">Sessions per week</label><select id="weekly-target"><option value="2">2 sessions</option><option value="3">3 sessions</option><option value="4" selected>4 sessions</option><option value="5">5 sessions</option><option value="6">6 sessions</option><option value="7">7 sessions</option></select><div class="target-display"><span id="target-count">4</span><span>sessions<br>this week</span></div></article><article class="panel data-panel"><p class="eyebrow">YOUR DATA</p><h2>Keep a backup</h2><p class="subtle">Progress lives in this browser. Export a JSON backup to move it or keep a copy.</p><button class="button button-outline" id="data-export">↓ Export progress</button><button class="button button-quiet" id="data-import">↑ Import backup</button><button class="danger-link" id="clear-data">Clear all saved data</button><p class="tiny-note">Data does not sync between devices unless a cloud account is added later.</p></article></aside></div>
-        </section>
-      </div>
-    </main>
-  </div>
-  <input id="import-file" type="file" accept="application/json,.json" hidden>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="A personal Dutch learning workspace from B1 toward B2." />
+    <meta property="og:title" content="Dutch Steps — B1 to B2" />
+    <meta property="og:description" content="Daily Dutch practice, habit tracking, and a clear learning path." />
+    <meta property="og:image" content="/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Dutch Steps — B1 to B2</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
