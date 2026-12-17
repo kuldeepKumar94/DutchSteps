@@ -14,6 +14,16 @@ export interface Session {
   note: string;
   error: string;
   next: string;
+  dailySkillKey?: string;
+}
+
+export interface DailySkillLog {
+  date: string;
+  skill: Skill;
+  completed: boolean;
+  minutes: number;
+  loggedAt: string;
+  updatedAt: string;
 }
 
 export interface ReviewCard {
@@ -39,6 +49,7 @@ export interface AppData {
   goalContext: string;
   chapterStatus: Record<number, TopicStatus>;
   sessions: Session[];
+  dailySkillLogs: DailySkillLog[];
   baseline: BaselineResult | null;
   skillRatings: Record<string, string>;
   reviewCards: ReviewCard[];

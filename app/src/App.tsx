@@ -56,6 +56,7 @@ export function App() {
       goalContext: state.goalContext,
       chapterStatus: state.chapterStatus,
       sessions: state.sessions,
+      dailySkillLogs: state.dailySkillLogs,
       baseline: state.baseline,
       skillRatings: state.skillRatings,
       reviewCards: state.reviewCards,

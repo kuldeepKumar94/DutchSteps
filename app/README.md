@@ -27,3 +27,5 @@ Vite prints a local URL to open in a browser. Run `npm run build` to create the 
 React composes the screens, TypeScript makes domain data explicit, Zustand manages local progress, React Router provides page navigation, and Vite creates the static production build. There is no backend or direct AI API call. Deploy with project root `app`, build command `npm run build`, and output directory `dist` on Vercel, Netlify, or GitHub Pages Actions.
 
 For full features, privacy notes, learning design, deployment details, and the AI-assisted project workflow, read the [project README](../README.md).
+
+Daily skill check-ins are toggleable. Their latest state, minutes, and timestamps are stored by date and skill in the same versioned browser storage as learner progress; the Progress page shows completed and undone records. JSON export/import includes these records. No learner data is sent to a server.

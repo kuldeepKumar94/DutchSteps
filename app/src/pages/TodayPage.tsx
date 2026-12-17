@@ -13,6 +13,8 @@ interface Props { notify: (message: string) => void; onNavigate: (page: 'grammar
 export function TodayPage({ notify, onNavigate }: Props) {
   const sessions = useLearningStore(state => state.sessions);
   const quickLog = useLearningStore(state => state.quickLog);
+  const dailySkillLogs = useLearningStore(state => state.dailySkillLogs);
+  const toggleDailySkill = useLearningStore(state => state.toggleDailySkill);
   const chapterStatus = useLearningStore(state => state.chapterStatus);
   const reviewCards = useLearningStore(state => state.reviewCards);
   const target = useLearningStore(state => state.weeklyTarget);
@@ -20,7 +22,8 @@ export function TodayPage({ notify, onNavigate }: Props) {
   const [coachPrompt, setCoachPrompt] = useState('');
   const [coachKind, setCoachKind] = useState<'drill' | 'writing'>('drill');
   const today = localDateKey(new Date());
-  const todayCount = DAILY_PRACTICE.filter(item => sessions.some(session => session.date === today && session.focus === item.focus)).length;
+  const todayCount = DAILY_PRACTICE.filter(item => dailySkillLogs.find(log => log.date === today && log.skill === item.focus)?.completed
+    ?? sessions.some(session => session.date === today && session.focus === item.focus)).length;
   const weekSessions = useMemo(() => {
     const monday = new Date();
     monday.setHours(0, 0, 0, 0);
@@ -34,6 +37,11 @@ export function TodayPage({ notify, onNavigate }: Props) {
   const log = (focus: string, duration: number) => {
     const success = quickLog(focus, duration);
     notify(success ? `${focus} logged. Lekker bezig!` : `${focus} is already logged today.`);
+  };
+
+  const toggleSkill = (focus: (typeof DAILY_PRACTICE)[number]['focus'], duration: number) => {
+    const completed = toggleDailySkill(today, focus, duration);
+    notify(completed ? `${focus} marked done. Lekker bezig!` : `${focus} unchecked. You can log it again when ready.`);
   };
 
   const prepareCoach = async (kind: 'drill' | 'writing') => {
@@ -60,8 +68,9 @@ export function TodayPage({ notify, onNavigate }: Props) {
           <header className="panel-header"><div><p className="eyebrow">YOUR DAILY PRACTICE</p><h2>Four skills, one story</h2></div><span className="completion-pill">{todayCount} / 4 done</span></header>
           <div className="daily-progress"><span style={{ width: `${todayCount * 25}%` }} /></div>
           <div className="skill-list">{DAILY_PRACTICE.map((item, index) => {
-            const done = sessions.some(session => session.date === today && session.focus === item.focus);
-            return <article key={item.focus} className={`skill-row ${done ? 'is-done' : ''}`}><span className="skill-index">{String(index + 1).padStart(2, '0')}</span><div className="skill-copy"><div><h3>{item.label}</h3><span>{item.minutes} min</span></div><p>{item.instruction}</p>{item.focus === 'Listening' && <a className="inline-resource" href={RESOURCES.bruzz.listening} target="_blank" rel="noreferrer">Find BRUZZ audio ↗</a>}</div><span className="skill-status">{done ? 'Done ✓' : 'Next'}</span><button className="log-button" disabled={done} onClick={() => log(item.focus, item.minutes)}>{done ? 'Done' : 'Log'}</button></article>;
+            const done = dailySkillLogs.find(log => log.date === today && log.skill === item.focus)?.completed
+              ?? sessions.some(session => session.date === today && session.focus === item.focus);
+            return <article key={item.focus} className={`skill-row ${done ? 'is-done' : ''}`}><span className="skill-index">{String(index + 1).padStart(2, '0')}</span><div className="skill-copy"><div><h3>{item.label}</h3><span>{item.minutes} min</span></div><p>{item.instruction}</p>{item.focus === 'Listening' && <a className="inline-resource" href={RESOURCES.bruzz.listening} target="_blank" rel="noreferrer">Find BRUZZ audio ↗</a>}</div><span className="skill-status">{done ? 'Done ✓' : 'Next'}</span><button className="log-button" aria-pressed={done} onClick={() => toggleSkill(item.focus, item.minutes)}>{done ? 'Undo' : 'Log'}</button></article>;
           })}</div>
         </section>
         <nav className="free-resource-strip" aria-label="More free Dutch practice">{FREE_RESOURCE_LINKS.map(resource => <a key={resource.id} href={resource.href} target="_blank" rel="noreferrer">{resource.label} · {resource.description} ↗</a>)}</nav>

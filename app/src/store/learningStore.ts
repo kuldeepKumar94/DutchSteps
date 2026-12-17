@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { localDateKey } from '../lib/date';
 import { DEFAULTS, HABIT_PLATFORMS, RECALL_INTERVALS_DAYS } from '../constants/app';
-import type { AppData, BaselineResult, ReviewCard, Session, TopicStatus } from '../types';
+import type { AppData, BaselineResult, DailySkillLog, ReviewCard, Session, Skill, TopicStatus } from '../types';
 
 const STORAGE_KEY = 'dutch-steps-progress-v1';
 
@@ -11,6 +11,7 @@ const initialData: AppData = {
   goalContext: '',
   chapterStatus: {},
   sessions: [],
+  dailySkillLogs: [],
   baseline: null,
   skillRatings: {},
   reviewCards: [],
@@ -35,6 +36,7 @@ const compatibleStorage = createJSONStorage(() => ({
 type LearningStore = AppData & {
   addSession: (input: Omit<Session, 'id'>) => void;
   quickLog: (focus: string, minutes: number) => boolean;
+  toggleDailySkill: (date: string, skill: Skill, minutes: number) => boolean;
   removeSession: (id: string) => void;
   setTopicStatus: (index: number, status: TopicStatus) => void;
   setSkillRating: (skill: string, rating: string) => void;
@@ -62,6 +64,8 @@ function normalizeStoredData(value: unknown): AppData {
       error: session.error ?? '',
       next: session.next ?? '',
     })),
+    dailySkillLogs: (data.dailySkillLogs ?? []).filter((log): log is DailySkillLog =>
+      Boolean(log && typeof log.date === 'string' && typeof log.skill === 'string' && typeof log.completed === 'boolean')),
     reviewCards: data.reviewCards ?? [],
     chapterStatus: data.chapterStatus ?? {},
     skillRatings: data.skillRatings ?? {},
@@ -99,7 +103,41 @@ export const useLearningStore = create<LearningStore>()(persist(
       });
       return added;
     },
-    removeSession: id => set(state => ({ sessions: state.sessions.filter(session => session.id !== id) })),
+    toggleDailySkill: (date, skill, minutes) => {
+      const key = `${date}:${skill}`;
+      const now = new Date().toISOString();
+      let completed = false;
+      set(state => {
+        const existing = state.dailySkillLogs.find(log => log.date === date && log.skill === skill);
+        const legacySession = !existing && state.sessions.some(session => session.date === date && session.focus === skill);
+        completed = !(existing?.completed ?? legacySession);
+        const dailySkillLogs = existing
+          ? state.dailySkillLogs.map(log => log.date === date && log.skill === skill
+            ? { ...log, completed, minutes: Math.max(1, minutes), updatedAt: now }
+            : log)
+          : [...state.dailySkillLogs, { date, skill, completed, minutes: Math.max(1, minutes), loggedAt: now, updatedAt: now }];
+        const linkedSessions = state.sessions.filter(session => session.dailySkillKey === key);
+        const sessions = completed
+          ? linkedSessions.length ? state.sessions : [...state.sessions, createSession({
+            date, minutes: Math.max(1, minutes), focus: skill, note: 'Daily skill check-in', error: '', next: '', dailySkillKey: key,
+          })]
+          : state.sessions.filter(session => session.dailySkillKey !== key && !(legacySession && session.date === date && session.focus === skill));
+        return { dailySkillLogs, sessions };
+      });
+      return completed;
+    },
+    removeSession: id => set(state => {
+      const session = state.sessions.find(item => item.id === id);
+      if (!session?.dailySkillKey) return { sessions: state.sessions.filter(item => item.id !== id) };
+      const [date, skill] = session.dailySkillKey.split(':');
+      const now = new Date().toISOString();
+      return {
+        sessions: state.sessions.filter(item => item.id !== id),
+        dailySkillLogs: state.dailySkillLogs.map(log => log.date === date && log.skill === skill
+          ? { ...log, completed: false, updatedAt: now }
+          : log),
+      };
+    }),
     setTopicStatus: (index, status) => set(state => ({ chapterStatus: { ...state.chapterStatus, [index]: status } })),
     setSkillRating: (skill, rating) => set(state => ({ skillRatings: { ...state.skillRatings, [skill]: rating } })),
     setBaseline: baseline => set({ baseline }),
@@ -138,6 +176,7 @@ export const useLearningStore = create<LearningStore>()(persist(
       goalContext: state.goalContext,
       chapterStatus: state.chapterStatus,
       sessions: state.sessions,
+      dailySkillLogs: state.dailySkillLogs,
       baseline: state.baseline,
       skillRatings: state.skillRatings,
       reviewCards: state.reviewCards,
