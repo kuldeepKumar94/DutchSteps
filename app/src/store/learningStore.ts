@@ -37,6 +37,7 @@ type LearningStore = AppData & {
   addSession: (input: Omit<Session, 'id'>) => void;
   quickLog: (focus: string, minutes: number) => boolean;
   toggleDailySkill: (date: string, skill: Skill, minutes: number) => boolean;
+  logDailySkill: (date: string, skill: Skill, minutes: number, details?: Partial<Pick<Session, 'note' | 'error' | 'next'>>) => void;
   removeSession: (id: string) => void;
   setTopicStatus: (index: number, status: TopicStatus) => void;
   setSkillRating: (skill: string, rating: string) => void;
@@ -126,6 +127,38 @@ export const useLearningStore = create<LearningStore>()(persist(
       });
       return completed;
     },
+    logDailySkill: (date, skill, minutes, details = {}) => set(state => {
+      const key = `${date}:${skill}`;
+      const now = new Date().toISOString();
+      const safeMinutes = Math.max(1, Math.min(600, Number(minutes) || 10));
+      const existingLog = state.dailySkillLogs.find(log => log.date === date && log.skill === skill);
+      const nextLog: DailySkillLog = {
+        date,
+        skill,
+        completed: true,
+        minutes: safeMinutes,
+        loggedAt: existingLog?.loggedAt ?? now,
+        updatedAt: now,
+      };
+      const sessionData: Omit<Session, 'id'> = {
+        date,
+        minutes: safeMinutes,
+        focus: skill,
+        note: details.note ?? 'Daily skill practice',
+        error: details.error ?? '',
+        next: details.next ?? '',
+        dailySkillKey: key,
+      };
+      const existingSession = state.sessions.find(session => session.dailySkillKey === key);
+      return {
+        dailySkillLogs: existingLog
+          ? state.dailySkillLogs.map(log => log.date === date && log.skill === skill ? nextLog : log)
+          : [...state.dailySkillLogs, nextLog],
+        sessions: existingSession
+          ? state.sessions.map(session => session.id === existingSession.id ? { ...session, ...sessionData } : session)
+          : [...state.sessions, createSession(sessionData)],
+      };
+    }),
     removeSession: id => set(state => {
       const session = state.sessions.find(item => item.id === id);
       if (!session?.dailySkillKey) return { sessions: state.sessions.filter(item => item.id !== id) };

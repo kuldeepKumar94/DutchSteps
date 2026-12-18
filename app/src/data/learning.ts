@@ -33,6 +33,45 @@ export const skills = [
   ['repair', 'Keeping a conversation going'],
 ] as const;
 
+export const speakingChallenges = [
+  { title: 'A choice you made', prompt: 'Vertel over een beslissing die je onlangs hebt genomen. Wat waren je opties en waarom koos je daarvoor?' },
+  { title: 'A small problem', prompt: 'Beschrijf een klein probleem dat je deze week had. Hoe heb je het opgelost en wat zou je de volgende keer anders doen?' },
+  { title: 'A place you recommend', prompt: 'Welke plek in jouw stad raad je aan aan een bezoeker? Leg uit wat je daar kunt doen en waarom je die plek leuk vindt.' },
+  { title: 'A change in your routine', prompt: 'Vertel over iets dat je vroeger anders deed dan nu. Wat is er veranderd en waarom?' },
+  { title: 'Your point of view', prompt: 'Moeten steden meer ruimte geven aan fietsers en voetgangers? Geef je mening en noem een voordeel en een nadeel.' },
+  { title: 'A plan that changed', prompt: 'Vertel over een plan dat anders liep dan je verwachtte. Wat gebeurde er, hoe reageerde je en wat heb je ervan geleerd?' },
+  { title: 'If you had more time', prompt: 'Als je elke week een extra vrije dag had, hoe zou je die gebruiken? Leg uit waarom.' },
+  { title: 'Compare two options', prompt: 'Vergelijk thuiswerken met werken op kantoor. Wat zijn de belangrijkste verschillen en wat past beter bij jou?' },
+  { title: 'Explain something useful', prompt: 'Leg uit hoe je een gewoonte hebt opgebouwd die je helpt in je dagelijks leven. Welke stappen zou je iemand aanraden?' },
+  { title: 'A recent story', prompt: 'Vertel over iets interessants dat je onlangs hebt gelezen of gehoord. Wat is er gebeurd en waarom bleef het je bij?' },
+  { title: 'A fair solution', prompt: 'Twee collega’s willen op hetzelfde moment vakantie nemen. Hoe zouden ze volgens jou een eerlijke oplossing kunnen vinden?' },
+  { title: 'Looking ahead', prompt: 'Hoe denk je dat jouw dagelijks leven over vijf jaar zal veranderen? Noem twee mogelijkheden en leg je verwachting uit.' },
+] as const;
+
+export const speakingGrammarCues: Record<string, string> = {
+  'Pronouns': 'Say who does what for whom: “Ik geef haar mijn nummer.”',
+  'De- and het-words': 'Use an article and a demonstrative together: “deze straat” or “dit huis.”',
+  'Present tense': 'Put the finite verb second, even when time comes first: “Morgen werk ik thuis.”',
+  'Modal verbs': 'Place the second verb at the end: “Ik moet morgen vroeg vertrekken.”',
+  'Imperfectum: regular verbs': 'Use a past-tense verb to tell a story: “Gisteren werkte ik tot laat.”',
+  'Past participles': 'Use hebben or zijn with a past participle: “Ik heb het gelezen”; “Ik ben gegaan.”',
+  'Future': 'Describe a plan with gaan or zullen: “Volgende week ga ik mijn familie bezoeken.”',
+  'Zou(den)': 'Make a hypothetical sentence: “Als ik meer tijd had, zou ik vaker oefenen.”',
+  'Passive voice': 'Focus on what happens: “De straat wordt volgend jaar vernieuwd.”',
+  'Separable verbs': 'Keep the parts together in an infinitive, then separate them in a main clause: “Ik wil opstaan”; “Ik sta om zeven uur op.”',
+  'Position verbs': 'Choose staan, liggen, or zitten to describe where something is: “De sleutels liggen op tafel.”',
+  'Sentence structure': 'Keep the verb second in a main clause and move it to the end after omdat: “Ik blijf thuis, omdat ik moet werken.”',
+  'Om te and aan het': 'Say what you are doing now or why: “Ik ben Nederlands aan het leren”; “Ik oefen om beter te spreken.”',
+  'Double infinitive': 'Keep both infinitives at the end: “Ik heb gisteren langer moeten werken.”',
+  'Er-constructions': 'Use er with a quantity or a place: “Ik heb er twee”; “Ik woon er al drie jaar.”',
+  'Negation': 'Use geen before an indefinite noun and niet to negate other information: “Ik heb geen auto”; “Ik werk vandaag niet.”',
+  'Rejet and conjunctions': 'Link a reason with omdat and put its verb at the end: “Ik neem de fiets, omdat het sneller is.”',
+  'Relative clauses': 'Refer back with die for de-words and dat for het-words: “de buurt die ik ken”; “het huis dat ik zie.”',
+  'Adjectives': 'Notice adjective endings: “een grote stad” and “het grote huis.”',
+  'Doen and maken': 'Contrast an activity with creating something: “Ik doe boodschappen” / “Ik maak een afspraak.”',
+  'Tips and tricks': 'Organize a longer answer with signposts: “Eerst…, daarna…, uiteindelijk…”',
+};
+
 export const questions: Question[] = [
   { prompt: 'Ik ___ vandaag weinig tijd. (hebben)', options: ['heb', 'ben', 'had'], answer: 'heb', topic: 'Present tense' },
   { prompt: 'Gisteren ___ ik tot acht uur. (werken)', options: ['werkte', 'werk', 'werken'], answer: 'werkte', topic: 'Past tense' },

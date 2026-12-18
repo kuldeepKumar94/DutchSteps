@@ -21,6 +21,8 @@ export const DAILY_PRACTICE = [
   { focus: 'Writing', label: 'Write', instruction: 'Write three sentences and use the phrase you saved.', minutes: 5 },
 ] as const;
 
+export const DAILY_SPEAKING_MINUTES = 10;
+
 export const HABIT_PLATFORMS = ['Duolingo', 'Brulingua'] as const;
 export const HABIT_PLATFORM_GLYPHS = { Duolingo: 'D', Brulingua: 'B' } as const;
 export const TOPIC_GROUPS = ['foundation', 'range', 'nuance'] as const;

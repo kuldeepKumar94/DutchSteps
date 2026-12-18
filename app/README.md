@@ -2,6 +2,8 @@
 
 React and TypeScript single-page app for Dutch learning, using Zustand for browser-persisted learner progress.
 
+The Today screen is speaking-first: it rotates through Dutch conversation prompts, pairs each prompt with a grammar topic, guides a short prepare/speak/repair routine, and saves a spoken sentence and grammar correction in the learner's progress journal. An optional voice-coach prompt can be pasted into an AI voice assistant; the app itself does not capture audio or call an AI API.
+
 ## Run locally
 
 ```sh
@@ -15,10 +17,11 @@ Vite prints a local URL to open in a browser. Run `npm run build` to create the 
 
 - `src/pages/` — Today, Roadmap, Grammar, Baseline, and Progress screens.
 - `src/components/` — shared navigation shell, headings, and notifications.
+- `src/components/SpeakingWorkout.tsx` — daily conversation prompt, grammar target, reflection, and practice logging.
 - `src/constants/app.ts` — routes, navigation, practice options, defaults, and review intervals.
 - `src/constants/resources.ts` — external learning, habit-tracking, and sharing URLs.
 - `src/store/learningStore.ts` — Zustand state, actions, persistence, and previous-version data migration.
-- `src/data/learning.ts` — grammar topics, baseline questions, and roadmap content.
+- `src/data/learning.ts` — grammar topics, speaking challenges and grammar cues, baseline questions, and roadmap content.
 - `src/lib/` — date and streak calculations, answer normalization, and contextual coach prompts.
 - `public/` — install icons, manifest, social preview, and service worker.
 
