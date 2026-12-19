@@ -1,12 +1,12 @@
 # Dutch Steps
 
-Dutch Steps is a speaking-first Dutch learning workspace for moving from B1 toward B2. Its daily workout helps the learner speak about a real topic, practise one grammar target aloud, notice and repair an error, and build confidence through regular output. Reading, listening, writing, grammar study, habit tracking, spaced recall, and optional AI voice-coach prompts support that central goal.
+Dutch Steps is a Dutch learning workspace for moving from B1 toward B2. Its daily routine gives reading, listening, speaking, and writing a visible place around one shared topic. Two goals guide the routine: speak fluently and notice grammar accurately across all four skills.
 
 ## Feature checklist
 
-- [ ] **Speaking-first daily workout:** answer a rotating Dutch prompt, practise for ten focused minutes, and save a sentence plus one correction.
-- [ ] **Grammar in spoken use:** select a Nedaca grammar target, use it in three spoken sentences, and track the topic as practising.
-- [ ] **Four-skill support routine:** keep reading, listening, speaking, and writing check-ins available under the main speaking workout.
+- [ ] **Daily four-skill routine:** read and listen for meaning, then speak and write about the same rotating Dutch topic.
+- [ ] **Visible skill logs:** toggle reading, listening, speaking, and writing check-ins on Today; review dated history in Progress.
+- [ ] **Fluency and grammar goals:** choose a Nedaca grammar target, see a concrete usage cue, and practise noticing or repairing it across skills.
 - [ ] **Duolingo habit tracker:** log practice manually; view today’s check-in, current and best streak, and weekly minutes.
 - [ ] **Brulingua habit tracker:** the same manual log, with a direct link to Brulingua.
 - [ ] **Grammar map:** track 21 topics from the Nedaca reference as not started, practising, review again, or secure. The private PDF is not included in this repository.
@@ -33,8 +33,9 @@ Dutch Steps is a speaking-first Dutch learning workspace for moving from B1 towa
 
 3. Open the local URL printed by Vite.
 4. Complete the baseline check and choose a weekly target that fits your schedule.
-5. Start with the speaking workout: say your answer aloud, practise the grammar target, and save one sentence or correction. Use the supporting four-skill routine and log Duolingo or Brulingua after practising there.
-6. Export a backup before moving to a new browser, device, or deployed URL.
+5. Use the four visible skill cards around the shared topic. Practise the grammar target as you read, listen, speak, and write; log each skill after practice.
+6. Log Duolingo or Brulingua after practising there, and use Progress to review skill and platform history.
+7. Export a backup before moving to a new browser, device, or deployed URL.
 
 ## Deploy for free
 
@@ -93,7 +94,7 @@ The AI coach prepares a prompt from selected local progress. You review and choo
 ## Learning approach
 
 - Retrieval practice and distributed practice are among the higher-utility strategies in a broad review of learning techniques. [Dunlosky et al. (2013)](https://pubmed.ncbi.nlm.nih.gov/26173288/)
-- Nation’s four-strands framework balances meaning-focused input, meaning-focused output, language-focused learning, and fluency development. Dutch Steps makes spoken output and grammar noticing the daily centre, with reading and listening as supporting input. The ten-minute workout is a practical routine, not a proven universal dose. [Nation (2007)](https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf)
+- Nation’s four-strands framework balances meaning-focused input, meaning-focused output, language-focused learning, and fluency development. Dutch Steps makes all four skills visible around one topic; grammar awareness and fluency are goals across the routine. The 25-minute plan is a practical routine, not a proven universal dose. [Nation (2007)](https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/paul-nations-publications/publications/documents/2007-Four-strands.pdf)
 - A meta-analysis found positive outcomes for task-based language teaching in long-term classroom programmes, with outcomes depending on context. [Bryfonski & McKay (2019)](https://journals.sagepub.com/doi/full/10.1177/1362168817744389)
 - Spaced retrieval in adult second-language vocabulary has promising support; the 1/3/7/14-day schedule here is a simple heuristic, not an adaptive memory model. [Nakata & Webb (2019)](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/review-of-laboratory-studies-of-adult-second-language-vocabulary-training/18F0A5D1FFC829CE05931B2EEE83124A)
 
@@ -103,9 +104,9 @@ The learner brings the goal, chooses the features and resources, reviews the int
 
 ## LinkedIn post draft
 
-> I built Dutch Steps, a speaking-first Dutch learning companion to help me move from B1 toward B2. Its daily workout gives me a topic to talk about, a grammar target to use aloud, and a short reflection to help me notice and repair mistakes.
+> I built Dutch Steps, a Dutch learning companion to help me move from B1 toward B2. Its daily routine brings reading, listening, speaking, and writing together around one topic, while fluency and grammar awareness guide each practice session.
 >
-> The app also includes supporting reading, listening, and writing practice, a grammar roadmap, Duolingo and Brulingua habit tracking, spaced recall, and an optional voice-coach prompt I can use with an AI assistant. It is built with React, TypeScript, Zustand, and Vite, and can be deployed as a static site.
+> The app includes visible logs for all four skills, a grammar roadmap, Duolingo and Brulingua habit tracking, spaced recall, and an optional voice-coach prompt I can use with an AI assistant. It is built with React, TypeScript, Zustand, and Vite, and can be deployed as a static site.
 >
 > The project is learner-led: I set the goal, shape the features, and review each iteration with an AI coding assistant. The in-app AI coach prepares prompts from local progress; I choose what to share with an assistant.
 >

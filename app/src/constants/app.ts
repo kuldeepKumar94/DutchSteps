@@ -15,13 +15,16 @@ export const NAVIGATION_ITEMS = [
 ] as const;
 
 export const DAILY_PRACTICE = [
-  { focus: 'Reading', label: 'Read', instruction: 'Read for the main idea. Save one phrase you want to reuse.', minutes: 5 },
-  { focus: 'Listening', label: 'Listen', instruction: 'Replay a short clip. Catch three words or expressions.', minutes: 5 },
-  { focus: 'Speaking', label: 'Speak', instruction: 'Retell the story aloud, then add what you think about it.', minutes: 5 },
-  { focus: 'Writing', label: 'Write', instruction: 'Write three sentences and use the phrase you saved.', minutes: 5 },
+  { focus: 'Reading', label: 'Read', instruction: 'Read one short story for the main idea. Save a phrase.', minutes: 5 },
+  { focus: 'Listening', label: 'Listen', instruction: 'Listen to the same topic. Catch three words or expressions.', minutes: 5 },
+  { focus: 'Speaking', label: 'Speak', instruction: 'Answer the daily prompt. Use the grammar target and keep going.', minutes: 10 },
+  { focus: 'Writing', label: 'Write', instruction: 'Write three sentences about the topic and reuse your phrase.', minutes: 5 },
 ] as const;
 
-export const DAILY_SPEAKING_MINUTES = 10;
+export const LEARNING_GOALS = [
+  { id: 'fluency', title: 'Speak fluently', description: 'Build speed, confidence, and the ability to keep a conversation moving.' },
+  { id: 'grammar', title: 'Notice grammar in use', description: 'Recognize patterns, use them accurately, and repair mistakes across all four skills.' },
+] as const;
 
 export const HABIT_PLATFORMS = ['Duolingo', 'Brulingua'] as const;
 export const HABIT_PLATFORM_GLYPHS = { Duolingo: 'D', Brulingua: 'B' } as const;
